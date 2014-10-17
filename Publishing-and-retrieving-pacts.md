@@ -2,7 +2,7 @@
 
 If you have a Ruby project, use the [pact_broker-client][pact_broker-client] gem.
 
-If you don't, then you can use a curl request to PUT the pact to the right location, substituting in your consumer name, provider name and consumer version.
+If you don't, then you can use a curl request like the following to PUT the pact to the right location, specifying your consumer name, provider name and consumer version.
 
 ```
 curl -v -XPUT \-H "Content-Type: application/json" \

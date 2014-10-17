@@ -2,13 +2,15 @@
 
 If you have a Ruby project, use the [pact_broker-client][pact_broker-client] gem.
 
-If you don't, then you can use a curl request to PUT the pact to the right location.
+If you don't, then you can use a curl request to PUT the pact to the right location, substituting in your consumer name, provider name and consumer version.
 
 ```
 curl -v -XPUT \-H "Content-Type: application/json" \
 -d@spec/pacts/a_consumer-a_provider.json \
 http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0
 ```
+
+The version will be parsed using [Versionomy][versionomy] and would typically be in the format `x.x.x`, though you can read the Versionomy docs for the full range of version formats that can be accepted.
 
 ## Retrieving
 
@@ -19,3 +21,4 @@ http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/latest
 ```
 
 [pact_broker-client]: https://github.com/bethesque/pact_broker-client
+[versionomy]: https://github.com/dazuma/versionomy

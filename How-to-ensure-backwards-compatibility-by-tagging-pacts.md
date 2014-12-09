@@ -5,7 +5,7 @@ If you want to ensure your provider is compatible with both the head version of 
 * Determine the production version of your consumer. eg. "1.0.0".
 * Send a request to the Pact Broker's RESTful API to tag the given consumer version with the name of your choice. eg "prod"
 
-    $ curl -v -X PUT -H "Content-Type: application/json" \
+    $ curl -v -X PUT -H "Content-Type: application/json"
     http://pact-broker/pacticipants/Zoo%20App/versions/1.0.0/tags/prod
 
 #### Step 2. Configure the provider to verify the production pact

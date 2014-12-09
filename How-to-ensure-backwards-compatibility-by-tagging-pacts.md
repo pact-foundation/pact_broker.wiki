@@ -1,5 +1,4 @@
-If you want to ensure your provider is compatible with both the HEAD version of your consumer, and the PROD version, you can use pact tagging to enable the provider to verify itself against the PROD pact. To read more about this idea, check out this [blog post][blog] on decoupling the release cycles of your services.
-
+If you want to ensure your provider is compatible with both the head version of your consumer, and the production version, you can use pact tagging achieve this. To read more about this idea, check out this [blog post][blog] on decoupling the release cycles of your services.
 
 #### Step 1. Tag the production version of the pact
 

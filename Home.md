@@ -2,7 +2,7 @@ Welcome to the pact_broker wiki!
 
 ##Index
 
-* [Configuration]
+* [[Configuration]]
 * [Administration](Administration)
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
 * [Tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)

@@ -14,7 +14,7 @@ PactBroker::App.new do | config |
 end
 ```
 
-If you want to customise the error messages, create a yml file with the following:
+If you want to customise the error messages to indicate what sort of version format is expected, create a yml file with the following:
 
 ```yml
 en:

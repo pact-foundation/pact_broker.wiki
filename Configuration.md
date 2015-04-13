@@ -26,6 +26,6 @@ en:
 ```
 
 ```ruby
-# After configuring the Pact Broker app
+# In config.ru, after configuring the Pact Broker app
 I18n.config.load_path << "./custom_messages.yml"
 ```

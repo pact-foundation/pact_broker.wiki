@@ -16,7 +16,7 @@ end
 
 If you want to customise the error messages, create a yml file with the following:
 
-```
+```yml
 en:
   pact_broker:
     errors:

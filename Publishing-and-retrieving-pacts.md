@@ -14,11 +14,18 @@ The version will be parsed using [Versionomy][versionomy] and would typically be
 
 ## Retrieving
 
-Use the URL:
+### Latest pact for a provider and consumer
 
 ```
 http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/latest
 ```
+
+### Latest pacts for a provider
+
+```
+http://your-pact-broker/pacts/provider/A%20Provider/latest
+```
+
 
 [pact_broker-client]: https://github.com/bethesque/pact_broker-client
 [versionomy]: https://github.com/dazuma/versionomy

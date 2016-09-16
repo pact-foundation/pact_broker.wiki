@@ -17,13 +17,13 @@ The version will be parsed using [Versionomy][versionomy] and would typically be
 ### Latest pact for a provider and consumer
 
 ```
-http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/latest
+http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
 ```
 
 ### Latest pacts for a provider
 
 ```
-http://your-pact-broker/pacts/provider/A%20Provider/latest
+http://your-pact-broker/pacts/provider/PROVIDER_NAME/latest
 ```
 
 

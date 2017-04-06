@@ -4,7 +4,7 @@ Change them to your desired values in the `config.ru`
 
 ```ruby
 app = PactBroker::App.new do | config |
-config.log_dir = File.expand_path("./log")
+  config.log_dir = File.expand_path("./log")
   config.auto_migrate_db = true
   config.use_hal_browser = true
   config.validate_database_connection_config = true

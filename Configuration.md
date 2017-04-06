@@ -1,3 +1,20 @@
+# Default configuration values
+
+Change them to your desired values in the `config.ru`
+
+```ruby
+app = PactBroker::App.new do | config |
+config.log_dir = File.expand_path("./log")
+  config.auto_migrate_db = true
+  config.use_hal_browser = true
+  config.validate_database_connection_config = true
+  config.enable_diagnostic_endpoints = true
+  config.use_case_sensitive_resource_names = true
+  config.html_pact_renderer = default_html_pact_render
+  config.version_parser = PactBroker::Versions::ParseSemanticVersion
+end
+```
+
 # Version parser
 
 Configure `version_parser` with a lambda or an object/class that responds to call. It should accept a string, and return a sortable object if the version is valid, and nil if the version is not valid.

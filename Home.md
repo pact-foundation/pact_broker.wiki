@@ -1,6 +1,4 @@
-Welcome to the pact_broker wiki!
-
-##Index
+Welcome to the Pact Broker wiki!
 
 ### Configuration
 * [[Configuration]]

@@ -2,7 +2,6 @@ Welcome to the Pact Broker wiki!
 
 ### Configuration
 * [[Configuration]]
-* [[But we don't use semantic versioning! How to use your own versioning scheme with the Pact Broker.]]
 
 ### Administration
 * [Administration](Administration)

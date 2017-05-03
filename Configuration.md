@@ -46,3 +46,7 @@ en:
 # In config.ru, after configuring the Pact Broker app
 I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 ```
+
+# Using basic auth
+
+See https://github.com/bethesque/pact_broker/tree/master/example/basic_auth

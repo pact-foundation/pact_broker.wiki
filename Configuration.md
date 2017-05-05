@@ -51,7 +51,7 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 
 Example:
 
-```
+```ruby
 PactBroker::App.new do | config |
   config.protect_with_basic_auth :app_read, {username: 'username', password: 'password'}
   config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  

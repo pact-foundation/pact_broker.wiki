@@ -49,4 +49,21 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 
 # Using basic auth
 
-See https://github.com/bethesque/pact_broker/tree/master/example/basic_auth
+Example:
+
+```
+PactBroker::App.new do | config |
+  config.protect_with_basic_auth :app_read, {username: 'username', password: 'password'}
+  config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  
+end
+```
+
+One or more scopes can be protected with the same username and password (use an array of scopes), and different scopes can be configured with different passwords.
+
+The pre-configured scopes for basic auth are:
+
+* `app_read` - protects GET requests. Use this in conjunction with `app` if you want a separate readonly account.
+* `app_write` - protect only PUT, POST, DELETE requests.
+* `app` - protect all requests to the application (but not the diagnostic endpoints).
+* `diagnostic` - protect the diagnostic resources.
+* `all` - protect all app and diagnostic resources for all request methods.

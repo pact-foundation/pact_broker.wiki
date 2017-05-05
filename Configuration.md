@@ -48,6 +48,9 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 ```
 
 # Using basic auth
+
+Available in version 1.18.0 and later.
+
 ## Protect all resources including diagnostics
 
 ```ruby
@@ -77,6 +80,15 @@ end
 ```ruby
 PactBroker::App.new do | config |
   config.protect_with_basic_auth :app_read, {username: 'username', password: 'password'}  
+  config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  
+end
+```
+
+## Use multiple accounts
+
+```ruby
+PactBroker::App.new do | config |
+  config.protect_with_basic_auth :app, {username: 'username', password: 'password'}  
   config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  
 end
 ```

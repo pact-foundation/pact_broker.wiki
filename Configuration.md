@@ -49,7 +49,7 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 
 # Using basic auth
 
-Available in version 1.18.0 and later.
+Available in version 1.18.0.beta.1 and later.
 
 ## Protect all resources including diagnostics
 

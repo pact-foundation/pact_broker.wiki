@@ -48,22 +48,35 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 ```
 
 # Using basic auth
-
-Example:
+## Protect all resources including diagnostics
 
 ```ruby
 PactBroker::App.new do | config |
-  config.protect_with_basic_auth :app_read, {username: 'username', password: 'password'}
-  config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  
+  config.protect_with_basic_auth :all, {username: 'username', password: 'password'}
 end
 ```
 
-One or more scopes can be protected with the same username and password (use an array of scopes), and different scopes can be configured with different passwords.
+## Protect application resources, excluding diagnostics
 
-The pre-configured scopes for basic auth are:
+```ruby
+PactBroker::App.new do | config |
+  config.protect_with_basic_auth :app, {username: 'username', password: 'password'}
+end
+```
 
-* `app_read` - protects GET requests. Use this in conjunction with `app` if you want a separate readonly account.
-* `app_write` - protect only PUT, POST, DELETE requests.
-* `app` - protect all requests to the application (but not the diagnostic endpoints).
-* `diagnostic` - protect the diagnostic resources.
-* `all` - protect all app and diagnostic resources for all request methods.
+## Protect only write requests
+
+```ruby
+PactBroker::App.new do | config |
+  config.protect_with_basic_auth :app_write, {username: 'username', password: 'password'}  
+end
+```
+
+## Protect all application resources, with separate readonly account
+
+```ruby
+PactBroker::App.new do | config |
+  config.protect_with_basic_auth :app_read, {username: 'username', password: 'password'}  
+  config.protect_with_basic_auth :app, {username: 'anotherusername', password: 'anotherpassword'}  
+end
+```

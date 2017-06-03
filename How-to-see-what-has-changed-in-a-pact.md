@@ -6,4 +6,6 @@ To see the most recent change to a pact (eg. to determine why a provider verific
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/diff-previous-distinct-link.png"/>
 
+4. You will see a resource describing the last changes that were made to the pact.
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/diff-previous-distinct.png"/>
+

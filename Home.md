@@ -12,6 +12,7 @@ Welcome to the Pact Broker wiki!
 * [[How to add new interactions without breaking everything]]
 
 * [Webhooks][webhooks] - how to trigger a provider build when a new pact is published
+* [[Provider verification results]]
 * [Pacticipants](https://github.com/bethesque/pact_broker/blob/master/lib/pact_broker/doc/views/pacticipants.markdown)
 * [[API documentation]]
 

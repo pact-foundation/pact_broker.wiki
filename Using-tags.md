@@ -4,6 +4,38 @@ Pact Broker version tags can be used for multiple purposes.
 
 * Tags can be used to enable you to add new interactions without breaking all the builds. Read more about this [here][feature].
 
+Note that the tag is actually placed on the `consumer version` resource, not the `pact` itself (conceptually, you are indicating that that particular version of the consumer application is a "prod" version, or a "feature-a" version). The URL structures, however, then allow you to retrieve pacts by the tags on their associated versions.
+
+As an example, to tag `Foo` consumer version `2.3.0` as the production version, do a `PUT` to the resource `/pacticipants/Foo/versions/2.3.0/tags/prod`. All the pacts associated with `/pacticipants/Foo/versions/2.3.0` are now considered to be the production pacts. The latest production pact for provider `Bar` can then be retrieved from `/pacts/provider/Bar/consumer/Foo/latest/prod`.
+
+## Retrieving pacts
+
+* `/pacts/provider/PROVIDER/consumer/CONSUMER/latest` will return the latest pact, regardless of tags.
+* `/pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG` will return the latest pact associated with the specified tag.
+* `/pacts/provider/PROVIDER/consumer/CONSUMER/latest-untagged` will return the latest pact without any tag
+
+## Tagging approaches
+
+### 1. Automatically tag with branch name when pact is published (recommended)
+
+With this approach, the consumer version always has a tag, whether it be `master`, `prod` or `feature-x`. This approach works well if you use feature branches for development, and release from a production branch.
+
+An example configuration in a ruby project to achieve this would be:
+
+```ruby
+PactBroker::Client::PublicationTask.new do | task |
+  task.pact_broker_base_url = "..."
+  task.consumer_version = "..."
+  task.tag = `git rev-parse --abbrev-ref HEAD`.strip
+end
+```
+
+The provider CI would then be configured to verify the required branches using the URLs described above - the recommended approach would be to always verify `master` and `prod`.
+
+### 2. Manually tag production or feature pacts
+
+If you release from master, then the production version of the consumer application should be tagged with `prod` as part of the release process. The provider CI should verify the `latest-untagged` and `latest/prod` endpoints described above. You can also [manually tag][feature] pacts with the tag name of your choice to allow you to add in new interactions without breaking the provider CI.
+
 [backwards]: https://github.com/pact-foundation/pact_broker/wiki/How-to-ensure-backwards-compatibility-by-tagging-pacts
 [feature]: https://github.com/pact-foundation/pact_broker/wiki/How-to-add-new-interactions-without-breaking-everything
 

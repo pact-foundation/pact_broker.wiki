@@ -18,4 +18,4 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [[API documentation]]
 
 [webhooks]: https://github.com/bethesque/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown
-[stackoverflow]: stackoverflow.com/questions/tagged/pact-broker
+[stackoverflow]: http://stackoverflow.com/questions/tagged/pact-broker

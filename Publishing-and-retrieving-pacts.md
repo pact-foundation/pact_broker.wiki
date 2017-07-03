@@ -23,7 +23,7 @@ Note that the "latest" pact is determined by inspecting the consumer version num
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
 ```
 
-If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
+The `latest` endpoint returns the latest pact, regardless of tags. If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
 
 ```
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest-untagged

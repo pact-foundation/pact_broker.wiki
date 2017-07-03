@@ -2,8 +2,6 @@ In summary: keep the CI running against a stable version of the pact, while simu
 
 _Remember:_ just because you're doing consumer driven contracts doesn't meant that the consumer team gets to tell the provider team what to do. Please remember that the best results will be achieved by a collaborative approach between the two teams. Communicate with your nice human words folks.
 
-TODO: need to add tagging to Pact Broker Client!!!!
-
 ## Approach 1 - use latest-untagged
 
 1. Configure the provider to verify the `latest-untagged` pact version instead of the `latest` eg `http://pact-broker/pacts/provider/Animal%20Service/consumer/Zoo%20App/latest-untagged`

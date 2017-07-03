@@ -22,6 +22,18 @@ Use the HAL Browser to explore more endpoints in the pact broker.
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
 ```
 
+If you want to use tagging to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
+
+```
+http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest-untagged
+```
+
+To retrieve the latest pact for a given tag, use:
+
+```
+http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest/TAG
+```
+
 ### Latest pacts for a provider
 
 ```

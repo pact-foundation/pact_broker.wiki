@@ -15,9 +15,9 @@ Note that the consumer application version is expected to be in semantic version
 
 ## Retrieving
 
-Use the built in HAL Browser at `/hal-browser/browser.html` to explore more endpoints in the pact broker.
-
 ### Latest pact for a provider and consumer
+
+Note that the "latest" pact is determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp.
 
 ```
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
@@ -47,6 +47,7 @@ http://your-pact-broker/pacts/provider/PROVIDER_NAME/latest
 http://your-pact-broker/pacts/latest
 ```
 
+Use the built in HAL Browser at `/hal-browser/browser.html` to explore more endpoints in the pact broker.
 
 [pact_broker-client]: https://github.com/bethesque/pact_broker-client
 [versionomy]: https://github.com/dazuma/versionomy

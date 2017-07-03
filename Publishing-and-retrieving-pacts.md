@@ -22,7 +22,7 @@ Use the HAL Browser to explore more endpoints in the pact broker.
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
 ```
 
-If you want to [use tagging][Using tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
+If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
 
 ```
 http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest-untagged
@@ -49,3 +49,4 @@ http://your-pact-broker/pacts/latest
 
 [pact_broker-client]: https://github.com/bethesque/pact_broker-client
 [versionomy]: https://github.com/dazuma/versionomy
+[using-tags]: https://github.com/pact-foundation/pact_broker/wiki/Using-tags

@@ -14,7 +14,7 @@ The version will be parsed using [Versionomy][versionomy] and would typically be
 
 ## Retrieving
 
-Use the HAL Browser to explore more endpoints in the pact broker.
+Use the built in HAL Browser at `/hal-browser/browser.html` to explore more endpoints in the pact broker.
 
 ### Latest pact for a provider and consumer
 

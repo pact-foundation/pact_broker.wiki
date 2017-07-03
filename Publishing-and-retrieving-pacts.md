@@ -20,25 +20,25 @@ Note that the consumer application version is expected to be in semantic version
 Note that the "latest" pact is determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp.
 
 ```
-http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest
+http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest
 ```
 
 The `latest` endpoint returns the latest pact, regardless of tags. If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
 
 ```
-http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest-untagged
+http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest-untagged
 ```
 
 To retrieve the latest pact for a given tag, use:
 
 ```
-http://your-pact-broker/pacts/provider/PROVIDER_NAME/consumer/CONSUMER_NAME/latest/TAG
+http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG
 ```
 
 ### Latest pacts for a provider
 
 ```
-http://your-pact-broker/pacts/provider/PROVIDER_NAME/latest
+http://your-pact-broker/pacts/provider/PROVIDER/latest
 ```
 
 ### All latest pacts

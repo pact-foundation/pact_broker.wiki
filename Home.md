@@ -8,8 +8,9 @@ Welcome to the Pact Broker wiki!
 
 ### Usage
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
-* [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)
-* [[How to add new interactions without breaking everything]]
+* [[Using tags]]
+    * [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)
+    * [[How to add new interactions without breaking everything]]
 * [[How to see what has changed in a pact]]
 * [Webhooks][webhooks] - how to trigger a provider build when a new pact is published
 * [[Provider verification results]]

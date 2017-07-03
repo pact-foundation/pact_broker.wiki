@@ -17,22 +17,26 @@ Note that the consumer application version is expected to be in semantic version
 
 ### Latest pact for a provider and consumer
 
-Note that the "latest" pact is determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp.
+Note that the "latest" pact is determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp. 
+
+The following URL will return the latest pact between a specified consumer and provider. Keep reading however, as it is not necessarily the URL you should use for retrieving the pact to verify.
 
 ```
 http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest
 ```
 
-The `latest` endpoint returns the latest pact, regardless of tags. If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts", then you should verify the `latest-untagged` instead of the `latest`.
+The `latest` endpoint returns the latest pact, _regardless of tags_. If you want to [use tagging][using-tags] to enable you to effectively make "feature branch pacts" (RECOMMENDED!), then you should use one of the following two URLs to retrieve the "latest" pact for verification.
 
-```
-http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest-untagged
-```
-
-To retrieve the latest pact for a given tag, use:
+To retrieve the latest pact for a given tag (eg.`master`, `prod` or `feature-x`), use:
 
 ```
 http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG
+```
+
+To retrieve the latest pact without any tags, use:
+
+```
+http://your-pact-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest-untagged
 ```
 
 ### Latest pacts for a provider

@@ -1,4 +1,4 @@
-Welcome to the Pact Broker wiki!
+Welcome to the Pact Broker wiki! If you can't find the answer to your question here, please look on [stackoverflow][stackoverflow].
 
 ### Configuration
 * [[Configuration]]
@@ -18,3 +18,4 @@ Welcome to the Pact Broker wiki!
 * [[API documentation]]
 
 [webhooks]: https://github.com/bethesque/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown
+[stackoverflow]: stackoverflow.com/questions/tagged/pact-broker

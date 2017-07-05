@@ -11,10 +11,7 @@ http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/versio
 
 Or on Windows:
 ```
-$Headers = @{
-  Authorization = "Basic $([System.Convert]::ToBase64String([System.Text.Encoding]::ASCII.GetBytes("username:password")))"
-}
-$res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0" -Headers $Headers -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
+$res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0" -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
 ```
 
 

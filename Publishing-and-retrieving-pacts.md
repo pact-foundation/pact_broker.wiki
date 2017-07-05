@@ -9,6 +9,15 @@ curl -v -XPUT \-H "Content-Type: application/json" \
 http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0
 ```
 
+Or on Windows:
+```
+$Headers = @{
+  Authorization = "Basic $([System.Convert]::ToBase64String([System.Text.Encoding]::ASCII.GetBytes("username:password")))"
+}
+$res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0" -Headers $Headers -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
+```
+
+
 You most likely won't need to get your hands dirty with curl however, as pact publishing is built in to most of the native pact libraries already. See the [Language support](https://docs.pact.io/documentation/sharings_pacts.html#language-support) section of the documentation on "Sharing Pacts" on docs.pact.io to find out how to configure pact publishing in your language.
 
 Note that the consumer application version is expected to be in semantic version format, unless you have [configured it otherwise](https://github.com/pact-foundation/pact_broker/wiki/Configuration#version-parser).

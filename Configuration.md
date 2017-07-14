@@ -12,8 +12,13 @@ app = PactBroker::App.new do | config |
   config.use_case_sensitive_resource_names = true
   config.html_pact_renderer = default_html_pact_render
   config.version_parser = PactBroker::Versions::ParseSemanticVersion
+  config.enable_badge_resources = false
+  config.shields_io_base_url = "https://img.shields.io"
 end
 ```
+
+# Badges
+By default, the badge resources are turned off for security purposes. Badges are designed to be displayed in README files, and there is no secure way to store authentication credentials in a README file. If you feel that the joy provided by a funky little pact status badge on the top of your README balances out the potential risk of exposing the verification status of your pacts to a nefarious hackor, then set `config.enable_badge_resources` to `true`.
 
 # Version parser
 

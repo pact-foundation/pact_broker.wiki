@@ -20,6 +20,8 @@ end
 # Badges
 By default, the badge resources are turned off for security purposes. Badges are designed to be displayed in README files, and there is no secure way to store authentication credentials in a README file. If you feel that the joy provided by a funky little pact status badge on the top of your README balances out the potential risk of exposing the verification status of your pacts to a nefarious hackor, then set `config.enable_badge_resources` to `true`.
 
+Behind the scenes, the Pact Broker uses [img.shields.io](https://img.shields.io) to dynamically create the text on the badges. If the shields.io server cannot be made available to your Pact Broker installation, set `config.shields_io_base_url` to nil, and you will get badges with the hardcoded title "pact" instead of "foo/bar pact".
+
 # Version parser
 
 Configure `version_parser` with a lambda or an object/class that responds to call. It should accept a string, and return a sortable object if the version is valid, and nil if the version is not valid.

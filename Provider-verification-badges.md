@@ -4,6 +4,8 @@ If you are publishing [[Provider verification results]] to your Pact Broker, you
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg"/>
 
+[![Pact Status](https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg)](https://test.pact.dius.com.au)
+
 ```
-[![Pact Status](https://test.pact.dius.com.au/pacts/provider/Bar/consumer/Foo/latest/badge.svg)](https://test.pact.dius.com.au)
+[![Pact Status](https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg)](https://test.pact.dius.com.au)
 ```

@@ -4,6 +4,8 @@ When a pact is verified against a provider, the outcome of that verification (pa
 
 To use the verifications feature, you will need version 2.0+ of the Pact Broker, and a Pact implementation that uses version 1.11.1+ of the pact gem. Pact JVM does not currently (June 2017) support verification result publishing, but it will be coming soon.
 
+Note that you can only publish verification results for pacts that were retrieved from a pact broker. You cannot publish results for local pact files.
+
 ## Configuration
 
 The exact method of configuration will depend on the implementation you are using, but the principle remains the same. You will need to set the provider application version, and turn the `publish_verification_results` setting on.

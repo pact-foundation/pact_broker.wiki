@@ -4,7 +4,7 @@ If you are publishing [[Provider verification results]] to your Pact Broker, you
 
 [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg)](https://test.pact.dius.com.au)
 
-The URL of the badge is the URL of the latest pact with `/badge.svg` appended, and it works for the `/latest/TAG` and `/latest-untagged` PACT urls as well 
+The URL of the badge is the URL of the latest pact with `/badge.svg` appended, and it works for the `/latest/TAG` and `/latest-untagged` pact URLs as well 
 
 * Latest pact badge: `https://your-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/badge.svg`
 * Latest tagged pact badge: `https://your-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG/badge.svg`
@@ -22,20 +22,20 @@ For example:
 [![Foo/Bar Pact Status](https://test.pact.dius.com.au/pacts/provider/Bar/consumer/Foo/latest/badge.svg)](https://test.pact.dius.com.au)
 ```
 
-If your consumer and provider name make your badge too long to be aesthetically pleasing, you can shorten it in the following ways.
-
-Too long! 
+## Options
 
 [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/long-badge.svg)](https://test.pact.dius.com.au)
 
-Just show the consumer or provider name by adding `?label=consumer` or `?label=provider` to the end of the URL.
+If your consumer and provider name make your badge too long to be aesthetically pleasing, you can shorten it in the following ways.
 
-[![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/consumer-badge.svg)](https://test.pact.dius.com.au)
+* Show just the consumer or provider name by adding `?label=consumer` or `?label=provider` to the end of the URL.
 
-Use the pacticipant's initials by adding `?initials=true`
+ [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/consumer-badge.svg)](https://test.pact.dius.com.au)
 
-[![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/initials-badge.svg)](https://test.pact.dius.com.au)
+* Use the pacticipant's initials by adding `?initials=true`
 
-Use both the `label` and the `initials` params to show only the initials of the consumer or provider.
+ [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/initials-badge.svg)](https://test.pact.dius.com.au)
+
+* Use both the `label` and the `initials` params to show only the initials of the consumer or provider.
 
 

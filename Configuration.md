@@ -14,6 +14,7 @@ app = PactBroker::App.new do | config |
   config.version_parser = PactBroker::Versions::ParseSemanticVersion
   config.enable_badge_resources = false
   config.shields_io_base_url = "https://img.shields.io"
+  config.order_versions_by_date = false
 end
 ```
 
@@ -53,3 +54,7 @@ en:
 # In config.ru, after configuring the Pact Broker app
 I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 ```
+
+# Ordering versions by date
+
+By default, pacticipant versions (and hence their related pacts) are sorted according to semantic version rules. If you would like to use a non semantic version label (eg. git sha), you will need to configure the versions to be sorted by date instead. To do this, set `config.order_versions_by_date = true` in the app configuration block, and restart the app. After you have restarted, you will need to publish a new pact to trigger a resort, as the ordering is done on insertion.

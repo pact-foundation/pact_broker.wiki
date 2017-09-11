@@ -15,8 +15,8 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [Webhooks][webhooks] - how to trigger a provider build when a new pact is published
 * [[Provider verification results]]
 * [[Provider verification badges]]
-* [Pacticipants](https://github.com/bethesque/pact_broker/blob/master/lib/pact_broker/doc/views/pacticipants.markdown)
+* [Pacticipants](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/pacticipants.markdown)
 * [[API documentation]]
 
-[webhooks]: https://github.com/bethesque/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown
+[webhooks]: https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown
 [stackoverflow]: http://stackoverflow.com/questions/tagged/pact-broker

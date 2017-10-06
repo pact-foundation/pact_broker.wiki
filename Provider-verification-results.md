@@ -33,7 +33,7 @@ Once your verification is published, your consumer build will need some way of d
 To do this, you need to know the version number of your candidate release eg. `1.2.3`. To get the verification results, use the URL `/verification-results/consumer/{consumer}/version/{consumerApplicationVersion}/latest`
 
 The response will look like this:
-```
+```json
 {
   "success": false,
   "providerSummary": {

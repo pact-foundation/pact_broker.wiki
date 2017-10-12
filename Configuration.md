@@ -22,6 +22,8 @@ Behind the scenes, the Pact Broker uses [img.shields.io](https://img.shields.io)
 
 If you cannot allow access to the public shields server because of Network Security, then you could run your own local [docker](https://github.com/beevelop/docker-shields) one.
 
+NOTE: If you have added your own authentication on top of the broker, you'll need to add a rule to allow public access to the badge urls.
+
 # Version parser
 
 Configure `version_parser` with a lambda or an object/class that responds to call. It should accept a string, and return a sortable object if the version is valid, and nil if the version is not valid.

@@ -1,3 +1,5 @@
+_See the the [Badges][config] section of the configuration page for information about accessing the badges._
+
 If you are publishing [[Provider verification results]] to your Pact Broker (v2.3.0+), you can also display the verification status in your READMEs using a shiny badge like this one:
 
 [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg)](https://test.pact.dius.com.au)
@@ -36,4 +38,4 @@ If your consumer and provider name make your badge too long to be aesthetically 
 
 * Use both the `label` and the `initials` params to show only the initials of the consumer or provider.
 
-
+[config]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#badges

@@ -22,7 +22,7 @@ Behind the scenes, the Pact Broker uses [img.shields.io](https://img.shields.io)
 
 If you cannot allow access to the public shields server because of Network Security, then you could run your own local [docker](https://github.com/beevelop/docker-shields) one.
 
-NOTE: If you have added your own authentication on top of the broker, you'll need to add a rule to allow public access to the badge urls.
+NOTE: If you have added your own authentication on top of the broker, you'll need to add a rule to allow public access to the badge URLs.
 
 # Version parser
 

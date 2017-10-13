@@ -4,6 +4,12 @@ If you are publishing [[Provider verification results]] to your Pact Broker (v2.
 
 [![Pact Status](https://cdn.rawgit.com/wiki/pact-foundation/pact_broker/images/foo-bar-badge-verified.svg)](https://test.pact.dius.com.au)
 
+## Quick start
+
+To get your badge, open the HTML version of your `/latest`, `/latest/TAG` or `/latest-untagged` pact in the Pact Broker by copy/pasting its URL into your browser location bar. Your badge will be shown in the top right of the page. When you click on it, a text box will appear with the markdown to include in your README.
+
+## Advanced usage
+
 The URL of the badge is the URL of the latest pact with `/badge.svg` appended, and it works for the `/latest/TAG` and `/latest-untagged` pact URLs as well 
 
 * Latest pact badge: `https://your-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/badge.svg`

@@ -11,7 +11,8 @@ The name "%{new_name}" is very similar to the following existing consumers/provi
 %{existing_names}
 If you meant to specify one of the above names, please correct the pact configuration, and re-publish the pact.
 If the pact is intended to be for a new consumer or provider, please manually create "%{new_name}" using the following command, and then re-publish the pact:
-$ curl -v -XPOST -H "Content-Type: application/json" -d '{"name": "%{new_name}"}' http://broker/pacticipants/%{url_encoded_new_name}
+$ curl -v -XPOST -H "Content-Type: application/json" -d '{"name": "%{new_name}"}' http://broker/pacticipants
 If the pact broker requires authentication, include '-u <username>:<password>' in the command.
 ```
 
+If you wish to turn this name checking feature off, see the [configuration](https://github.com/pact-foundation/pact_broker/wiki/Configuration#checking-for-potential-duplicate-pacticipant-names) page.

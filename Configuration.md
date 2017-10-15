@@ -14,6 +14,7 @@ app = PactBroker::App.new do | config |
   config.version_parser = PactBroker::Versions::ParseSemanticVersion
   config.shields_io_base_url = "https://img.shields.io"
   config.order_versions_by_date = false
+  config.check_for_potential_duplicate_pacticipant_names = true
 end
 ```
 
@@ -59,3 +60,11 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 # Ordering versions by date
 
 By default, pacticipant versions (and hence their related pacts) are sorted according to semantic version rules. If you would like to use a non semantic version label (eg. git sha), you will need to configure the versions to be sorted by date instead. To do this, set `config.order_versions_by_date = true` in the app configuration block, and restart the app. After you have restarted, you will need to publish a new pact to trigger a resort, as the ordering is done on insertion.
+
+# Checking for potential duplicate pacticipant names
+
+When a pact is published normally (via a PUT to `/pacts/provider/PROVIDER/consumer/CONSUMER/version/CONSUMER_APP_VERSION`) the `consumer`, `provider` and `consumer version` resources are automatically created.
+
+To prevent a pacticipant (consumer or provider) being created multiple times with slightly different name variants (eg. FooBar/foo-bar/foo bar/Foo Bar Service), if a new pacticipant name is deemed similar enough to an existing name, a 409 will be returned. The response body will contain instructions indicating that the pacticipant name should be corrected if it was intended to be an existing one, or that the pacticipant should be created manually if it was intended to be a new one.
+
+To turn this feature off, set `check_for_potential_duplicate_pacticipant_names = false`, and make sure everyone is very careful with their naming! The usefulness of the broker depends on the integrity of the data, which in turn depends on the correctness of the pacticipant names.

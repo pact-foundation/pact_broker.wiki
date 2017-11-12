@@ -1,3 +1,5 @@
+Please feel free add any that you think might be useful to others.
+
 # Bamboo
 
 ```json

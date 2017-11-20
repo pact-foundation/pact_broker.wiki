@@ -32,5 +32,12 @@ Once your verification is published, your consumer build will need some way of d
 
 To do this, you need to know the version number of your candidate release eg. `1.2.3`, and you will need the [Pact Broker CLI][cli]. The documentation for the `can-i-deploy` tool is [here][can-i-deploy].
 
+The `can-i-deploy` tool should be added to your consumer deployment script, before you do the actual deployment.  If all the pacts for the given consumer version are not successfully verified the command will exit with an error code (and will output the current verification results and let you know what is missing/failed). If your deployment script is configured to stop on error (as would be normal), the rest of the deployment will not proceed.
+
+Something to note is that if the content of your contract has not changed since the previous verification, then the contract will be "pre-verified" with the results of the last verification. This means that most of the time, you should be able to go straight from the consumer test/build phase straight into the deploy phase.
+
+Changes to the contract that may cause the initial provider verification to fail should be introduced using [tags][tags].
+
 [cli]: https://github.com/pact-foundation/pact-ruby-standalone/releases
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
+[tags]: https://github.com/pact-foundation/pact_broker/wiki/Using-tags

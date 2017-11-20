@@ -30,68 +30,7 @@ If your pact URL includes basic auth configurations for the pact broker, these w
 
 Once your verification is published, your consumer build will need some way of determining the verification results before releasing to production.
 
-To do this, you need to know the version number of your candidate release eg. `1.2.3`. To get the verification results, use the URL `/verification-results/consumer/{consumer}/version/{consumerApplicationVersion}/latest`
+To do this, you need to know the version number of your candidate release eg. `1.2.3`, and you will need the [Pact Broker CLI][cli]. The documentation for the `can-i-deploy` tool is [here][can-i-deploy].
 
-The response will look like this:
-```json
-{
-  "success": false,
-  "providerSummary": {
-    "successful": [
-      "Animals"
-    ],
-    "failed": [
-      "Wiffles"
-    ],
-    "unknown": [
-      "Bar"
-    ]
-  },
-  "_embedded": {
-    "verificationResults": [
-      {
-        "providerName": "Animals",
-        "providerApplicationVersion": "2.0.366",
-        "success": true,
-        "verificationDate": "2017-10-04T08:00:00+08:00",
-        "_links": {
-          "self": {
-            "title": "Verification result",
-            "name": "Verification result 1 for Pact between Zoo App (v1.2.102) and Animals",
-            "href": "http://pact-broker/pacts/provider/Animals/consumer/Zoo%20App/pact-version/912ed8e37fd6d9ebf19275baaf9d38811542749d/verification-results/1"
-          },
-          "pb:pact-version": {
-            "title": "Pact",
-            "name": "Pact between Zoo App (v1.2.102) and Animals",
-            "href": "http://pact-broker/pacts/provider/Animals/consumer/Zoo%20App/version/1.2.102"
-          }
-        }
-      },
-      {
-        "providerName": "Wiffles",
-        "providerApplicationVersion": "3.6.100",
-        "success": false,
-        "verificationDate": "2017-09-29T08:00:00+08:00",
-        "_links": {
-          "self": {
-            "title": "Verification result",
-            "name": "Verification result 1 for Pact between Zoo App (v1.2.102) and Wiffles",
-            "href": "http://pact-broker/pacts/provider/Wiffles/consumer/Zoo%20App/pact-version/a9872a3080629cbcb40363552d1f677c00be45c3/verification-results/1"
-          },
-          "pb:pact-version": {
-            "title": "Pact",
-            "name": "Pact between Zoo App (v1.2.102) and Wiffles",
-            "href": "http://pact-broker/pacts/provider/Wiffles/consumer/Zoo%20App/version/1.2.102"
-          }
-        }
-      }
-    ]
-  },
-  "_links": {
-    "self": {
-      "href": "http://pact-broker/verification-results/consumer/Zoo%20App/version/1.2.102/latest",
-      "title": "Latest verification results for consumer Zoo App version 1.2.102"
-    }
-  }
-}
-```
+[cli]: https://github.com/pact-foundation/pact-ruby-standalone/releases
+[can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy

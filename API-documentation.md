@@ -8,3 +8,4 @@ For an up-to-date list of all the API resources, view the actual code [here](htt
 * [Pacticipants](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/pacticipants.markdown)
 * [Pact diff](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/diff-previous-distinct.markdown)
 
+The full list of resource documentation pages can be found [here](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views).

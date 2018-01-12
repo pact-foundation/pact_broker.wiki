@@ -10,6 +10,8 @@ To get your badge, open the HTML version of your `/latest`, `/latest/TAG` or `/l
 
 ## Advanced usage
 
+### Without tags, or with only Consumer tags.
+
 The URL of the badge is the URL of the latest pact with `/badge.svg` appended, and it works for the `/latest/TAG` and `/latest-untagged` pact URLs as well 
 
 * Latest pact badge: `https://your-broker/pacts/provider/PROVIDER/consumer/CONSUMER/latest/badge.svg`
@@ -27,6 +29,12 @@ For example:
 ```markdown
 [![Foo/Bar Pact Status](https://test.pact.dius.com.au/pacts/provider/Bar/consumer/Foo/latest/badge.svg)](https://test.pact.dius.com.au)
 ```
+
+### With consumer and provider tags
+
+If you are using tags for both the consumer and provider versions (this is recommended by the way!) the badge URL will be a little different. The format is:
+
+`/matrix/provider/PROVIDER/latest/PROVIDER_TAG/consumer/CONSUMER/latest/CONSUMER_TAG/badge`
 
 ## Options
 

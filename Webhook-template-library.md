@@ -17,3 +17,18 @@ Please feel free add any that you think might be useful to others.
 ```
 
 # Slack
+
+```
+{
+  "request": {
+    "method": "POST",
+    "url": "https://hooks.slack.com/services/<webhook id>",
+    "body": {
+      "channel": "#<your-channel-here>", 
+      "username": "webhookbot", 
+      "text": "New version of pact created for <Consumer>/<Provider>: ${pactbroker.pactUrl}", 
+      "icon_emoji": ":ghost:"
+    }
+  }
+}
+```

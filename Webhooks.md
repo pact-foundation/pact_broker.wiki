@@ -11,15 +11,15 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
 
 ### Consumer CI
-* `Consumer test & package job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`
-* `Consumer pact check job` - checks the status of the pacts using `can-i-deploy`. If successful, triggers `Consumer deploy`. This job should fail if `can-i-deploy` returns false, to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.
+* `Consumer test job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`
+* `Consumer pact check job` - this is the point where you decide if you can deploy the consumer straight away, or if you need to wait for the pact to be verified. It checks the status of the pacts using `can-i-deploy`. If `can-i-deploy` is successful, this job triggers `Consumer deploy`. If it is unsuccessful, it should fail the job to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.
 * `Consumer deploy job` - deploys consumer
 
 ### Provider CI
-* `Provider pact verification job` - runs the pact tests, and publishes the verification results back to the broker.
+* `Provider test job` - runs the unit tests the pact tests, and publishes the verification results back to the broker.
 
 ### Pact Broker
-* `contract_content_changed` webhook - triggers `Provider pact verification job`
+* `contract_content_changed` webhook - triggers `Provider test job`. Note that this will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").
 * `provider_verification_published` webhook - triggers `Consumer pact check job`
 
 # Related resources

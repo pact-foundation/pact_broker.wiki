@@ -32,6 +32,8 @@ For example:
 
 ### With consumer and provider tags
 
+_Available in version v2.13.0+ of the Pact Broker gem._
+
 If you are using tags for both the consumer and provider versions (this is recommended by the way!) the badge URL will be a little different. The format is:
 
 `/matrix/provider/PROVIDER/latest/PROVIDER_TAG/consumer/CONSUMER/latest/CONSUMER_TAG/badge`

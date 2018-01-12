@@ -6,6 +6,19 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
 
+## Example CI/CD and webhook configuration
+
+### Consumer
+* `Consumer test & package job` - runs unit tests, runs pact tests, publishes pact, creates artifact. Triggers `Consumer pact check job`
+* `Consumer pact check job` - checks the status of the pacts using `can-i-deploy`. If successful, triggers `Consumer deploy`. This job should fail if `can-i-deploy` returns false, to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.
+* `Consumer deploy job` - deploys consumer
+
+### Provider
+* `Provider pact verification job` - runs the pact tests, and publishes the verification results back to the broker.
+
+### Pact Broker
+* `contract_content_changed` webhook - triggers `Provider pact verification job`
+* `provider_verification_published` webhook - triggers `Consumer pact check job`
 
 # Related resources
 * [[Webhook template library]] - a library of useful webhook templates

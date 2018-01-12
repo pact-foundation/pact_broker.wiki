@@ -2,13 +2,13 @@ Webhooks allow you to trigger an HTTP request when a pact is changed, or a verif
 
 The `can-i-deploy` tool mentioned above is a Pact Broker client CLI that allows you to easily check the status of the pacts for the application version you wish to deploy.
 
+## Example CI/CD and webhook configuration
+
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end.png" width="600"/>
 
 Note that if the pact content has not changed, it is "pre verified", and the provider verification portion of this diagram may be skipped.
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
-
-## Example CI/CD and webhook configuration
 
 ### Consumer CI
 * `Consumer test & package job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`

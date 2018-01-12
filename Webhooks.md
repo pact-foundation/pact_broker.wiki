@@ -9,7 +9,7 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 ## Example CI/CD and webhook configuration
 
 ### Consumer CI
-* `Consumer test & package job` - runs unit tests, runs pact tests, publishes pact, creates artifact. Triggers `Consumer pact check job`
+* `Consumer test & package job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`
 * `Consumer pact check job` - checks the status of the pacts using `can-i-deploy`. If successful, triggers `Consumer deploy`. This job should fail if `can-i-deploy` returns false, to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.
 * `Consumer deploy job` - deploys consumer
 

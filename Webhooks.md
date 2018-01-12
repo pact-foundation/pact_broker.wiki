@@ -19,8 +19,8 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 * `Provider test job` - runs the unit tests and the pact tests, and publishes the verification results back to the broker.
 
 ### Pact Broker
-* `contract_content_changed` webhook - triggers `Provider test job`. Note that this will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").
-* `provider_verification_published` webhook - triggers `Consumer pact check job`
+* `contract_content_changed` webhook - triggers `Provider test job`. Note that this webhook will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").
+* `provider_verification_published` webhook - triggers `Consumer pact check job`. This webhook will be triggered every time a verification is published. The `can-i-deploy` tool will need to be used in conjunction with a query to the state of your own infrastructure to let you decide whether or not you need to deploy the consumer. ie. the verification published webhook will run every time the provider build runs, but you only want to deploy a certain version of your consumer once.
 
 # Related resources
 * [[Webhook template library]] - a library of useful webhook templates

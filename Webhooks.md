@@ -2,7 +2,7 @@ Webhooks allow you to trigger an HTTP request when a pact is changed, or a verif
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end.png" width="600"/>
 
-Note that if the pact content has not changed, it is "pre verified", and the provider verification portion of this diagram is skipped.
+Note that if the pact content has not changed, it is "pre verified", and the provider verification portion of this diagram may be skipped.
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
 

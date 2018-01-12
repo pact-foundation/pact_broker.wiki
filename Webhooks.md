@@ -16,7 +16,7 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 * `Consumer deploy job` - deploys consumer
 
 ### Provider CI
-* `Provider test job` - runs the unit tests the pact tests, and publishes the verification results back to the broker.
+* `Provider test job` - runs the unit tests and the pact tests, and publishes the verification results back to the broker.
 
 ### Pact Broker
 * `contract_content_changed` webhook - triggers `Provider test job`. Note that this will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").

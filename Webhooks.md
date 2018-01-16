@@ -25,7 +25,7 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 # Related resources
 * [[Webhook template library]] - a library of useful webhook templates
 * [Webhook API documentation][webhook-api-docs] - note that there is not yet a UI for creating webhooks. If you're interested in creating one, contact us on the Pact Broker [gitter][gitter] channel.
-* [can-i-deploy][can-i-deploy] - Documentation for the `can-i-deploy` CLI.
+* [can-i-deploy documentation][can-i-deploy] - Documentation for the Pact Broker `can-i-deploy` CLI, which allows you to retrieve the verification results and determine whether your application is safe to deploy.
 
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
 [gitter]: https://gitter.im/pact-foundation/pact_broker

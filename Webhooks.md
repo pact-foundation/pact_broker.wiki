@@ -10,6 +10,10 @@ Note that if the pact content has not changed, it is "pre verified", and the pro
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
 
+**What to do if your Pact Broker webhooks can't contact your CI because it is in a private network**
+
+If your consumer and provider builds are both within the same private network, you can achieve a similar result by having your builds trigger each other directly. You'll just end up with a provider build for every consumer build, rather than a provider build for every _pact change_.
+
 ### Consumer CI
 * `Consumer test job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`
 * `Consumer pact check job` - this is the point where you decide if you can deploy the consumer straight away, or if you need to wait for the pact to be verified. It checks the status of the pacts using `can-i-deploy`. If `can-i-deploy` is successful, this job triggers `Consumer deploy`. If it is unsuccessful, it should fail the job to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.

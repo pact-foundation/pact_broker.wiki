@@ -81,3 +81,5 @@ Set this to the host name used by the reverse proxy. For example if the URL conf
 Set this to the port used by the reverse proxy. For example if the URL configured at the proxy is https://broker.example.com then this should be "443".
 * **X-Forwarded-Ssl**
 Set this to "on" if the scheme of the reverse proxy is https. For example if the URL configured at the proxy is https://broker.example.com then this should be "on".
+
+See [this example](https://github.com/DiUS/pact_broker-docker/issues/58#issuecomment-358819665) for how to achieve this with Nginx.

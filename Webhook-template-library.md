@@ -32,3 +32,25 @@ Please feel free add any that you think might be useful to others.
   }
 }
 ```
+
+# Visual Studio Team Services
+```
+{
+  "request": {
+    "method": "POST",
+    "url": "https://<instance>/DefaultCollection/<project>/_apis/build/builds?api-version=2.0",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": "<authorization>"
+    },
+    "body": {
+      "definition": { 
+        "id": <build-definition-id>
+      },
+      "sourceBranch": "refs/heads/master",
+      "parameters": "{\"pactUrl\":\"${pactbroker.pactUrl}\"}"
+    }
+  }
+}
+```

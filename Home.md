@@ -7,6 +7,7 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [Administration](Administration)
 
 ### Usage
+* [[Overview]]
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
 * [[Using tags]]
     * [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)

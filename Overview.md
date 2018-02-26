@@ -51,7 +51,7 @@ The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hype
 
 ## WIP - advanced notes that need to be added somewhere
 
-* Pacts and verifications should only be published from CI builds, not developer local machines.
+* Pacts and verifications should only be published from CI builds, not developer local machines, as CI builds are generally considered to be the source of truth, and local machines may contain "dirty" code or data.
 * Note that if you publish a pact, the consumer, provider and consumer version resources are automatically created, however, if you delete a pact, they are not automatically deleted, so you may have orphan data lying around that will give you inconsistent results when you query the broker.
 
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy

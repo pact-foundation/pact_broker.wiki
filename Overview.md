@@ -37,7 +37,7 @@ In the above table, Foo published a pact for v1, and Bar v3 verified it successf
 
 ## Can I deploy?
 
-The [can-i-deploy][can-i-deploy] CLI is a tool that uses the Matrix to ensure that you can release your application safely. It checks that the application version you are about to release is compatible with the existing versions of the other applications in that environment. Specifically, it checks that the pact content published by the specified consumer version has been successfully verified by the specified provider version.
+The [can-i-deploy][can-i-deploy] CLI is a tool that uses the Matrix to ensure that you can release your application safely. It checks that the application version you are about to release is compatible with the existing versions of the other applications in that environment. It effectively makes sure there is a row in the Matrix with matching values for the consumer and provider versions, and a `success` value of true.
 
 You can tell the broker what versions are in a particular environment by tagging them with the relevant stage name at release time, or you can use some other method to provide that information manually (eg. git logs).
 

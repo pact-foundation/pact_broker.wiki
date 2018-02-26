@@ -22,6 +22,10 @@ When a pact is published, we know the `provider`, the `consumer` and the `consum
 
 Tags are used to "bookmark" important versions of an application (known as a `pacticipant` in the API). They are generally used for identifying stages (eg. `dev`, `staging`, `prod`) or branches (eg. `feat-some-new-thing`) of your application. For example you might tag version `1.2.3+c6d6a4` of application `Foo` as the `prod` version (`PUT /pacticipants/PACTICIPANT/versions/VERSION/tags/TAG`. A version can have multiple tags. While tags belongs to _application versions_, they are mostly used for retrieving _pacts_. For example, you can retrieve the latest `prod` pact (`GET /pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG`)
 
+## Webhooks
+
+Webhooks are configurable HTTP requests that run when certain events happen in the Pact Broker. The most common use of webhooks is for triggering a provider build when a pact with new content is published, and triggering a consumer build when provider verification results are published.
+
 ## The Matrix
 
 "The Matrix" is the table that is created when you join every pact publication with every verification result publication. It shows you what consumer and provider versions are (and are not) compatible with each other.

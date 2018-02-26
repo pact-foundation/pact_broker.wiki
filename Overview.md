@@ -35,6 +35,12 @@ Tags are used to "bookmark" important versions of an application (known as a `pa
 
 In the above table, Foo published a pact for v1, and Bar v3 verified it successfully. Bar v4 also verified it successfully. Then, Foo published a pact for v2, but Bar v4 verification failed because Foo had added a new interaction without telling the Bar team about it in advance (naughty!). Bar made a code change so that they could successfully verify in v5.
 
+## Can I deploy?
+
+The [can-i-deploy][can-i-deploy] CLI is a tool that uses the Matrix to ensure that you can release your application safely. It checks that the application version you are about to release is compatible with the existing versions of the other applications in that environment. Specifically, it checks that the pact content published by the specified consumer version has been successfully verified by all specified provider version.
+
+You can tell the broker what versions are in a particular environment by tagging them with the relevant stage name at release time, or you can use some other method to provide that information manually (eg. git logs).
+
 # Navigating the API
 
 The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hypertext Application Language) as its hypermedia implementation (that is, the method of providing links within a resource to navigate from that resource to related resources). The Broker comes with an embedded HAL browser that lets you navigate the API in your browser window by using the HAL relations in each resource. You can start with the index resource and navigate to almost any resource in the API just by clicking the `GET` button the appropriate relation. Any programmatic client of the Pact Broker will use these links rather than constructing URLs manually, to allow the API to evolve without breaking its clients.
@@ -47,3 +53,5 @@ Add explanation of `can-i-deploy` and webhooks.
 
 * Pacts and verifications should only be published from CI builds, not developer local machines.
 * Note that if you publish a pact, the consumer, provider and consumer version resources are automatically created, however, if you delete a pact, they are not automatically deleted, so you may have orphan data lying around that will give you inconsistent results when you query the broker.
+
+[can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy

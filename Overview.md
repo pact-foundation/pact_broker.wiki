@@ -4,7 +4,7 @@ The Pact Broker is a service that supports contract testing by enabling the exch
 
 * The consumer CI build generates and publishes pacts. 
 * The provider CI retrieves and verifies the pacts, and publishes the verification results. 
-* Consumer and provider CI deployment builds check with the broker before deploying to ensure they will be compatible with the application versions that are already deployed in that environment.
+* Consumer and provider CI deployment builds check with the broker before deploying to ensure the application version they are about deploy will be compatible with the versions of the other applications that are already deployed in that environment.
 
 ## Pacts
 

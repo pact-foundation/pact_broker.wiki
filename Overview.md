@@ -18,11 +18,11 @@ A pact is published using the consumer name, the provider name, and the consumer
 
 When a pact is published, we know the `provider`, the `consumer` and the `consumer version`. We don't know the `provider version` until the pact is verified, and the verification results are published. A verification is published using the consumer name, the provider name, and the SHA of the _pact content_. This means that if a new pact is published with exactly the same content as a previously verified one, it will automatically inherit the verification results of the existing content.
 
-# Tags
+## Tags
 
 Tags are used to "bookmark" important versions of an application (known as a `pacticipant` in the API). They are generally used for identifying stages (eg. `dev`, `staging`, `prod`) or branches (eg. `feat-some-new-thing`) of your application. For example you might tag version `1.2.3+c6d6a4` of application `Foo` as the `prod` version (`PUT /pacticipants/PACTICIPANT/versions/VERSION/tags/TAG`. A version can have multiple tags. While tags belongs to _application versions_, they are mostly used for retrieving _pacts_. For example, you can retrieve the latest `prod` pact (`GET /pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG`)
 
-# The Matrix
+## The Matrix
 
 "The Matrix" is the table that is created when you join every pact publication with every verification result publication. It shows you what consumer and provider versions are (and are not) compatible with each other.
 

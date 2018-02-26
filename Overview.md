@@ -1,4 +1,4 @@
-The Pact Broker is a service for exchanging pacts and verification results.
+The Pact Broker is a service that supports contract testing by enabling the exchange of pacts and verification results.
 
 ## How a Continuous Integration machine interacts with a Pact Broker
 
@@ -24,7 +24,7 @@ Tags are used to "bookmark" important versions of an application (known as a `pa
 
 # Navigating the API
 
-The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hypertext Application Language) as its HATEOS implementation (that is, the method of providing links within a resource to navigate from that resource to related resources). The Broker comes with an embedded HAL browser that lets you navigate the API in your browser window by using the HAL relations in each resource. You can start with the index resource and navigate to almost any resource in the API just by clicking the `GET` button the appropriate relation. Any programmatic client of the Pact Broker will use these links rather than constructing URLs manually, to allow the API to evolve without breaking its clients.
+The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hypertext Application Language) as its hypermedia implementation (that is, the method of providing links within a resource to navigate from that resource to related resources). The Broker comes with an embedded HAL browser that lets you navigate the API in your browser window by using the HAL relations in each resource. You can start with the index resource and navigate to almost any resource in the API just by clicking the `GET` button the appropriate relation. Any programmatic client of the Pact Broker will use these links rather than constructing URLs manually, to allow the API to evolve without breaking its clients.
 
 ## TODO
 

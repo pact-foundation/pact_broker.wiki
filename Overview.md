@@ -49,10 +49,6 @@ You can tell the broker what versions are in a particular environment by tagging
 
 The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hypertext Application Language) as its hypermedia implementation (that is, the method of providing links within a resource to navigate from that resource to related resources). The Broker comes with an embedded HAL browser that lets you navigate the API in your browser window by using the HAL relations in each resource. You can start with the index resource and navigate to almost any resource in the API just by clicking the `GET` button the appropriate relation. Any programmatic client of the Pact Broker will use these links rather than constructing URLs manually, to allow the API to evolve without breaking its clients.
 
-## TODO
-
-Add explanation of `can-i-deploy` and webhooks.
-
 ## WIP - advanced notes that need to be added somewhere
 
 * Pacts and verifications should only be published from CI builds, not developer local machines.

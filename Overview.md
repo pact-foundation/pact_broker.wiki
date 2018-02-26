@@ -22,6 +22,19 @@ When a pact is published, we know the `provider`, the `consumer` and the `consum
 
 Tags are used to "bookmark" important versions of an application (known as a `pacticipant` in the API). They are generally used for identifying stages (eg. `dev`, `staging`, `prod`) or branches (eg. `feat-some-new-thing`) of your application. For example you might tag version `1.2.3+c6d6a4` of application `Foo` as the `prod` version (`PUT /pacticipants/PACTICIPANT/versions/VERSION/tags/TAG`. A version can have multiple tags. While tags belongs to _application versions_, they are mostly used for retrieving _pacts_. For example, you can retrieve the latest `prod` pact (`GET /pacts/provider/PROVIDER/consumer/CONSUMER/latest/TAG`)
 
+# The Matrix
+
+"The Matrix" is the table that is created when you join every pact publication with every verification result publication. It shows you what consumer and provider versions are (and are not) compatible with each other.
+
+| Consumer| Consumer version| Provider | Provider version | Success? |
+|---------|-----------------|----------|------------------|----------|
+| Foo     | 1               | Bar      | 3                | true     |
+| Foo     | 1               | Bar      | 4                | true     |
+| Foo     | 2               | Bar      | 4                | false    |
+| Foo     | 2               | Bar      | 5                | true     |
+
+In the above table, Foo published a pact for v1, and Bar v3 verified it successfully. Bar v4 also verified it successfully. Then, Foo published a pact for v2, but Bar v4 verification failed because Foo had added a new interaction without telling the Bar team about it in advance (naughty!). Bar made a code change so that they could successfully verify in v5.
+
 # Navigating the API
 
 The Pact Broker API uses [HAL](http://stateless.co/hal_specification.html) (Hypertext Application Language) as its hypermedia implementation (that is, the method of providing links within a resource to navigate from that resource to related resources). The Broker comes with an embedded HAL browser that lets you navigate the API in your browser window by using the HAL relations in each resource. You can start with the index resource and navigate to almost any resource in the API just by clicking the `GET` button the appropriate relation. Any programmatic client of the Pact Broker will use these links rather than constructing URLs manually, to allow the API to evolve without breaking its clients.

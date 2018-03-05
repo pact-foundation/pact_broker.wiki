@@ -8,7 +8,7 @@ Note that the tag is actually placed on the `version` resource, not the `pact` i
 
 As an example, to tag `Foo` consumer version `2.3.0` as the production version, do a `PUT` to the resource `/pacticipants/Foo/versions/2.3.0/tags/prod`. All the pacts associated with `/pacticipants/Foo/versions/2.3.0` are now considered to be the production pacts. The latest production pact for provider `Bar` can then be retrieved from `/pacts/provider/Bar/consumer/Foo/latest/prod`.
 
-When you are using tags, you need to ensure that the version numbering scheme you use to identify a "version" cannot give you version that exists on more than one repository branch - don't hard code it. It should either BE the git sha (or equivalent for your repository), or should include the git sha as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`.
+When you are using tags, you need to ensure that the version numbering scheme you use to identify a "version" cannot give you version that exists on more than one repository branch - don't hard code it. It should either _be_ the git sha (or equivalent for your repository), or it should include the git sha as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`.
 
 ## Retrieving pacts
 

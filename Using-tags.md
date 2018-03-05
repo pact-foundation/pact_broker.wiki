@@ -4,7 +4,7 @@ Pact Broker version tags can be used for multiple purposes.
 
 * Tags can be used to enable you to add new interactions without breaking all the builds. Read more about this [here][feature].
 
-Note that the tag is actually placed on the `consumer version` resource, not the `pact` itself (conceptually, you are indicating that that particular version of the consumer application is a "prod" version, or a "feature-a" version). The URL structures, however, then allow you to retrieve pacts by the tags on their associated versions.
+Note that the tag is actually placed on the `consumer version` resource, not the `pact` itself (conceptually, you are indicating that that particular version of the consumer application is a "prod" version, or a "feature-xyz" version). The URL structures, however, then allow you to retrieve pacts by the tags on their associated versions.
 
 As an example, to tag `Foo` consumer version `2.3.0` as the production version, do a `PUT` to the resource `/pacticipants/Foo/versions/2.3.0/tags/prod`. All the pacts associated with `/pacticipants/Foo/versions/2.3.0` are now considered to be the production pacts. The latest production pact for provider `Bar` can then be retrieved from `/pacts/provider/Bar/consumer/Foo/latest/prod`.
 

@@ -18,3 +18,9 @@ Bad examples:
 
 * 2.0.0 (despite the fact that this is used all over the docs)
 * 1
+
+## Pact Broker configuration
+
+Note that there is an outstanding bug in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, it expects semantic versions (which are now not recommended).
+
+[order-versions-by-date]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#ordering-versions-by-date

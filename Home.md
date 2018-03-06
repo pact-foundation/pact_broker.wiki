@@ -9,6 +9,7 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 ### Usage
 * [[Overview]]
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
+* [[Pacticipant version numbers]]
 * [[Using tags]]
     * [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)
     * [[How to add new interactions without breaking everything]]

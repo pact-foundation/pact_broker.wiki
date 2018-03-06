@@ -17,7 +17,7 @@ $res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provid
 
 You most likely won't need to get your hands dirty with curl however, as pact publishing is built in to most of the native pact libraries already. See the [Language support](https://docs.pact.io/documentation/sharings_pacts.html#language-support) section of the documentation on "Sharing Pacts" on docs.pact.io to find out how to configure pact publishing in your language.
 
-Note that the consumer application version is expected to be in semantic version format, unless you have [configured it otherwise](https://github.com/pact-foundation/pact_broker/wiki/Configuration#version-parser).
+Please read about [Pacticipant version numbers][pvn] to ensure you are using the correct format.
 
 ## Retrieving
 
@@ -62,3 +62,4 @@ Use the built in HAL Browser at `/hal-browser/browser.html` to explore more endp
 [pact_broker-client]: https://github.com/bethesque/pact_broker-client
 [versionomy]: https://github.com/dazuma/versionomy
 [using-tags]: https://github.com/pact-foundation/pact_broker/wiki/Using-tags
+[pvn]: https://github.com/pact-foundation/pact_broker/wiki/Pacticipant-version-numbers

@@ -6,12 +6,12 @@ For example:
 ```
 curl -v -XPUT \-H "Content-Type: application/json" \
 -d@spec/pacts/a_consumer-a_provider.json \
-http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0
+http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0+4jvh387gj3
 ```
 
 Or on Windows:
 ```
-$res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0" -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
+$res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0+4jvh387gj3" -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
 ```
 
 

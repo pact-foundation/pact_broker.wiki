@@ -7,9 +7,15 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [Administration](Administration)
 
 ### Usage
+
+Read these pages before you do anything.
+
 * [[Overview]]
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
-* [[Pacticipant version numbers]] - please read this before setting up your projects. It's a deceptively important topic.
+* [[Pacticipant version numbers]] (this is a deceptively important topic!)
+
+Read these when you've digested the first links.
+
 * [[Using tags]]
     * [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)
     * [[How to add new interactions without breaking everything]]

@@ -1,11 +1,5 @@
 Welcome to the Pact Broker wiki! If you can't find the answer to your question here, please look on [stackoverflow][stackoverflow].
 
-### Configuration
-* [[Configuration]]
-
-### Administration
-* [Administration](Administration)
-
 ### Usage
 
 Read these pages before you do anything.
@@ -28,5 +22,12 @@ Read these when you've digested the first links.
 * [[API documentation]]
 * [[UI Documentation]]
 * [[Troubleshooting]]
+
+### Configuration
+* [[Configuration]]
+
+### Administration
+* [Administration](Administration)
+
 
 [stackoverflow]: http://stackoverflow.com/questions/tagged/pact-broker

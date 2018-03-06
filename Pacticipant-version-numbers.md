@@ -21,6 +21,6 @@ Bad examples:
 
 ## Pact Broker configuration
 
-Note that there is an outstanding bug in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, it expects semantic versions (which are now not recommended).
+Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, it expects semantic versions (which are now not recommended).
 
 [order-versions-by-date]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#ordering-versions-by-date

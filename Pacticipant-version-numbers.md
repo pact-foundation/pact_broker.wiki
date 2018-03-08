@@ -20,9 +20,11 @@ Bad examples:
 * 1
 * A version that includes a build number from your CI system, because this makes it non-repeatable.
 
-## Pact Broker configuration
+## Sorting
 
-Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, the broker expects semantic versions (which are now not recommended). When sorting by date, the broker sorts by the creation date of the pacticipant version. 
+_Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]._
+
+By default, the broker expects semantic versions (which are now not recommended unless they include the repository reference as metadata). When sorting by date, the broker sorts by the creation date of the pacticipant version. 
 
 Note that pacts are sorted by the order of their pacticipant version, not by the creation date of the pact itself.
 

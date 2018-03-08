@@ -4,7 +4,7 @@ If I could go back and change the name of this parameter, I would call it the "a
 
 A pacticipant version number should:
 
-* identify the exact revision of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to test the "matrix".)
+* identify the exact revision of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
 * exist only on one branch of your code (so that you don't end up tagging the same version as being on multiple branches)
 * be known at release time (so you can pass it in to `can-i-deploy` to ensure that you are safe to release)
 
@@ -28,6 +28,7 @@ By default, the broker expects semantic versions (which are now not recommended 
 
 Note that pacts are sorted by the order of their pacticipant version, not by the creation date of the pact itself.
 
-The only time that there is a difference in behaviour between semantic ordering and date ordering is if you published a semantic version out of order. For example, if you checked out an older version of your codebase (eg. for testing the matrix) and published a pact or verification from that older codebase and it somehow created a version number that didn't already exist in the broker (perhaps because you put a build number in the version number), its `created_at` date would be later than any of the other versions, and it would then be considered the "latest".
+The only time that there is a difference in behaviour between semantic ordering and date ordering is if you published a semantic version out of order. For example, if you checked out an older version of your codebase (eg. for [testing the matrix][testing-the-matrix]) and published a pact or verification from that older codebase and it somehow created a version number that didn't already exist in the broker (perhaps because you put a build number in the version number), its `created_at` date would be later than any of the other versions, and it would then be considered the "latest".
 
 [order-versions-by-date]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#ordering-versions-by-date
+[testing-the-matrix]: http://rea.tech/enter-the-pact-matrix-or-how-to-decouple-the-release-cycles-of-your-microservices/

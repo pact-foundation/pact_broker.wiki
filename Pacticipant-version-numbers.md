@@ -22,8 +22,10 @@ Bad examples:
 
 ## Pact Broker configuration
 
-Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, it expects semantic versions (which are now not recommended).
+Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, the broker expects semantic versions (which are now not recommended). When sorting by date, the broker sorts by the creation date of the pacticipant version. 
 
-The only time that there is a difference in behaviour between semantic ordering and date ordering is if you published a semantic version out of order. For example, you checked out an older version of your codebase and published a pact or verification from that older codebase and it somehow created a version number that didn't already exist in the broker (perhaps because you put a build number in it), so it's `created_at` timestamp was later than any of the others, and it was then considered the "latest" version.
+Note that pacts are sorted by the order of their pacticipant version, not by the creation date of the pact itself.
+
+The only time that there is a difference in behaviour between semantic ordering and date ordering is if you published a semantic version out of order. For example, if you checked out an older version of your codebase and published a pact or verification from that older codebase and it somehow created a version number that didn't already exist in the broker (perhaps because you put a build number in the version number), so its `created_at` timestamp was later than any of the others, and it was then considered the "latest" version.
 
 [order-versions-by-date]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#ordering-versions-by-date

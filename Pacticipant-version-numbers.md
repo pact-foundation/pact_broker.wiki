@@ -1,6 +1,6 @@
 When publishing a pact or a verification, the resource is associated with a particular version of the pacticipant (application), which is identified by a version number. Just to make it very clear - this version number that is specified in the URL of a pact or a verification is the _application version number_, not the pact version - pact versioning is done for you behind the scenes in the broker.
 
-The pacticipant version number should either _be_ the git sha (or equivalent for your repository), or a git tag name, or it should include the git sha or tag name as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`. 
+If I could go back and change the name of this parameter, I would call it the "application ref" rather than "application version number", as to get the most out of the Pact Broker, it should either _be_ the git sha (or equivalent for your repository), _be_ a git tag name, or it should _include_ the git sha or tag name as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`. 
 
 A pacticipant version number should:
 
@@ -18,9 +18,12 @@ Bad examples:
 
 * 2.0.0 (despite the fact that this is used all over the docs)
 * 1
+* A version that includes a build number from your CI system, because this makes it non-repeatable.
 
 ## Pact Broker configuration
 
 Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]. By default, it expects semantic versions (which are now not recommended).
+
+The only time that there is a difference in behaviour between semantic ordering and date ordering is if you published a semantic version out of order. For example, you checked out an older version of your codebase and published a pact or verification from that older codebase and it somehow created a version number that didn't already exist in the broker (perhaps because you put a build number in it), so it's `created_at` timestamp was later than any of the others, and it was then considered the "latest" version.
 
 [order-versions-by-date]: https://github.com/pact-foundation/pact_broker/wiki/Configuration#ordering-versions-by-date

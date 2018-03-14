@@ -4,7 +4,7 @@ If I could go back and change the name of this version number parameter, I would
 
 A pacticipant version number should:
 
-* identify the exact revision of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
+* identify the commit of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
 * exist only on one branch of your code (so that you don't end up tagging the same version as being on multiple branches)
 * be known at release time (so you can pass it in to `can-i-deploy` to ensure that you are safe to release)
 
@@ -18,7 +18,9 @@ Bad examples:
 
 * 2.0.0 (despite the fact that this is used all over the docs)
 * 1
-* A version that includes a build number from your CI system, because this makes it non-repeatable.
+* A version that includes a build number from your CI system (see note below).
+ 
+If you _do_ use a build number in your version number (eg. `major.minor.build`) then you can ensure your version number corresponds to a known commit by creating a git tag for every build. This means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
 
 ## Sorting
 

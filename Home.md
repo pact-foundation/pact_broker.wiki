@@ -2,13 +2,13 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 
 ### Usage
 
-Read these pages before you do anything.
+#### Quick start guide
 
 * [[Overview]]
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
 * [[Pacticipant version numbers]] (this is a deceptively important topic!)
 
-Read these when you've digested the first links.
+#### Advanced topics
 
 * [[Using tags]]
     * [How to ensure backwards compatibility by tagging pacts](How-to-ensure-backwards-compatibility-by-tagging-pacts)

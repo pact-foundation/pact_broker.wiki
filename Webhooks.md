@@ -6,7 +6,7 @@ Webhooks can be used in conjunction with the [can-i-deploy][can-i-deploy] tool (
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end.png" width="600"/>
 
-Note that if the pact content has not changed, it is "pre verified", and the provider verification portion of this diagram may be skipped.
+Note that if the pact content has not changed, it is "pre verified", and the provider verification portion of this diagram can be skipped.
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end_skip.png" width="600"/>
 

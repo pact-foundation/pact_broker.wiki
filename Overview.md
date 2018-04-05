@@ -8,15 +8,19 @@ The Pact Broker is a service that supports contract testing by enabling the exch
 
 ## Pacts
 
-A pact is published using the consumer name, the provider name, and the consumer _application_ version as an identifying key (`PUT /pacts/provider/PROVIDER/consumer/CONSUMER/version/CONSUMER_APPLICATION_VERSION`). The versioning of the _pact content_ itself is done behind the scenes by the broker.
+A pact is published using the consumer name, the provider name, and the consumer _application_ version as an identifying key (`PUT /pacts/provider/PROVIDER/consumer/CONSUMER/version/CONSUMER_APPLICATION_VERSION`). The versioning of the _pact content_ itself is done behind the scenes by the broker, and is not something that the user needs to manage.
 
 ## Pacticipants
 
-`Consumer` and `provider` applications are known as `pacticipants` (a bad pun which the Pact Broker author now regrets.) A `pacticipant` may be both a `consumer` and a `provider`. Pacticipants are automatically created when a pact is published for the first time. Pacticipant version resources are also automatically created.
+`Consumer` and `provider` applications are known as `pacticipants` (a bad pun which the Pact Broker author now regrets.) A `pacticipant` may be both a `consumer` and a `provider`. Pacticipants are automatically created when a pact is published for the first time. 
+
+## Pacticipant versions
+
+A pacticipant has many pacticipant versions (ie. application versions). Typically, a version would be identified by its git sha (or subversion revision number), or a semantic version number with a repository reference as metadata. A pacticipant version resource will be automatically created every time a pact or a verification result is published (if it did not already exist). A pacticipant version will have a pact associated with it if it is a consumer version, and it will have a verification result it if is a provider version.
 
 ## Verifications
 
-When a pact is published, we know the `provider`, the `consumer` and the `consumer version`. We don't know the `provider version` until the pact is verified, and the verification results are published. A verification is published using the consumer name, the provider name, and the SHA of the _pact content_. This means that if a new pact is published with exactly the same content as a previously verified one, it will automatically inherit the verification results of the existing content.
+When a pact is published, we know the `provider`, the `consumer` and the `consumer version`. We don't know the `provider version` until the pact is verified, and the verification results are published. A verification is published using the consumer name, the provider name, and the SHA of the pact _content_. Behind the  This means that if a new pact is published with exactly the same content as a previously verified one, it will automatically inherit the verification results of the existing content.
 
 ## Tags
 

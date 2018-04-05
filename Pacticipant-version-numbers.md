@@ -2,11 +2,12 @@ When publishing a pact or a verification, the resource is associated with a part
 
 If I could go back and change the name of this version number parameter, I would call it the "application codebase ref" or "application commit" rather than "application version number", as to get the most out of the Pact Broker, it should either _be_ the git sha (or equivalent for your repository), _be_ a git tag name, or it should _include_ the git sha or tag name as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`. 
 
-A pacticipant version number should:
+A pacticipant version number:
 
-* identify the commit of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
-* exist only on one branch of your code (so that you don't end up tagging the same version as being on multiple branches)
-* be known at release time (so you can pass it in to `can-i-deploy` to ensure that you are safe to release)
+* is expected to change (almost) every time a pact is published
+* should identify the commit of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
+* should exist only on one branch of your code (so that you don't end up tagging the same version as being on multiple branches)
+* should be known at release time (so you can pass it in to `can-i-deploy` to ensure that you are safe to release)
 
 Good examples:
 

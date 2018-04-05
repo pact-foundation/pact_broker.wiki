@@ -12,7 +12,7 @@ A pact is published using the consumer name, the provider name, and the consumer
 
 ## Pacticipants
 
-`Consumer` and `provider` applications are known as `pacticipants` (a bad pun which the pact broker author now regrets.) A `pacticipant` may be both a `consumer` and a `provider`. Pacticipants are automatically created when a pact is published for the first time. Pacticipant version resources are also automatically created.
+`Consumer` and `provider` applications are known as `pacticipants` (a bad pun which the Pact Broker author now regrets.) A `pacticipant` may be both a `consumer` and a `provider`. Pacticipants are automatically created when a pact is published for the first time. Pacticipant version resources are also automatically created.
 
 ## Verifications
 

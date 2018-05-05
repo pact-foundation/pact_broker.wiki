@@ -28,6 +28,6 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 
 ### Administration
 * [Administration](Administration)
-
+* [[Deleting resources]]
 
 [stackoverflow]: http://stackoverflow.com/questions/tagged/pact-broker

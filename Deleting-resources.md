@@ -1,0 +1,3 @@
+All resources can be deleted by sending an HTTP Delete request to the resource URL. The easiest way is to do that using the embedded API Browser, which you can get to by clicking the "API Browser" link on the Pact Broker index page.
+
+Once you have opened the API Browser, navigate to the resource you wish to delete. In the `Links` section, click on the `NON-GET` button for the `self` relation. Set the `Method` to `DELETE` and then press `Make Request`.

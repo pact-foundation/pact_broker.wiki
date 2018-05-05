@@ -12,7 +12,7 @@ Click on the `NON-GET` button for the `pb:execute` relation, and then click `Mak
 
 The second column from the right on the index page shows the webhook status for each pact. The colour indicates the status, and the text indicates the last run time.
 
-If you click on the link in that column, you'll get the webhook status page. If there has been an error, you'll find an `error-logs` relation for the error logs in the Links section. Click on the "GET" button to see them.
+If you click on the link in that column, you'll get the webhooks status resource for that Pact. If there has been an error, you'll find an `error-logs` relation for the error logs in the Links section. Click on the "GET" button to see them.
 
 The properties section will tell you how many of the webhooks succeeded for the last trigger event, and how many failed. 
 

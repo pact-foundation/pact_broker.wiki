@@ -27,6 +27,7 @@ If your consumer and provider builds are both within the same private network, y
 * `provider_verification_published` webhook - triggers `Consumer pact check job`. This webhook will be triggered every time a verification is published. The `can-i-deploy` tool will need to be used in conjunction with a query to the state of your own infrastructure to let you decide whether or not you need to deploy the consumer. ie. the provider may verify the same version of the pact multiple times, invoking the webhook each time, but you only want to deploy a certain version of your consumer once.
 
 # Related resources
+* [[Debugging webhooks]]
 * [Webhook API documentation][webhook-api-docs] - note that there is not yet a UI for creating webhooks. If you're interested in creating one, contact us on the Pact Broker [gitter][gitter] channel.
 * [can-i-deploy documentation][can-i-deploy] - Documentation for the Pact Broker `can-i-deploy` CLI, which allows you to retrieve the verification results and determine whether your application is safe to deploy.
 * [[Webhook template library]] - a library of useful webhook templates

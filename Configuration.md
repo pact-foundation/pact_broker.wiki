@@ -4,19 +4,49 @@ Change them to your desired values in the `config.ru`
 
 ```ruby
 app = PactBroker::App.new do | config |
-  config.log_dir = File.expand_path("./log")
-  config.auto_migrate_db = true
-  config.use_hal_browser = true
-  config.validate_database_connection_config = true
-  config.enable_diagnostic_endpoints = true
-  config.use_case_sensitive_resource_names = true
-  config.html_pact_renderer = default_html_pact_render
-  config.version_parser = PactBroker::Versions::ParseSemanticVersion
-  config.shields_io_base_url = "https://img.shields.io"
-  config.order_versions_by_date = false
-  config.check_for_potential_duplicate_pacticipant_names = true
+      config.log_dir = File.expand_path("./log")
+      config.auto_migrate_db = true
+      config.use_hal_browser = true
+      config.validate_database_connection_config = true
+      config.enable_diagnostic_endpoints = true
+      config.enable_public_badge_access = false # For security
+      config.shields_io_base_url = "https://img.shields.io".freeze
+      config.use_case_sensitive_resource_names = true
+      config.html_pact_renderer = default_html_pact_render
+      config.version_parser = PactBroker::Versions::ParseSemanticVersion
+      config.sha_generator = PactBroker::Pacts::GenerateSha
+      config.base_equality_only_on_content_that_affects_verification_results = false
+      config.order_versions_by_date = false
+      config.semver_formats = ["%M.%m.%p%s%d", "%M.%m", "%M"]
+      config.webhook_retry_schedule = [10, 60, 120, 300, 600, 1200] #10 sec, 1 min, 2 min, 5 min, 10 min, 20 min => 38 minutes
+      config.check_for_potential_duplicate_pacticipant_names = true
+      config.disable_ssl_verification = false
+      config.webhook_http_method_whitelist = ['POST']
+      config.webhook_scheme_whitelist = ['https']
+      config.webhook_host_whitelist = []
 end
 ```
+
+# Webhook whitelists
+
+To ensure that webhooks cannot be used maliciously to expose either data about your contracts or your internal network, the following validation rules are applied to webhooks via the Pact Broker configuration settings.
+
+* **Scheme**: Must be included in the `webhook_scheme_whitelist`, which by default only includes `https`. You can change this to include `http` if absolutely necessary, however, keep in mind that the body of any http traffic is visible to the network. You can load a self signed certificate into the Pact Broker to be used for https connections using [script/insert-self-signed-certificate-from-url.rb](https://github.com/pact-foundation/pact_broker/blob/master/script/insert-self-signed-certificate-from-url.rb) in the
+Pact Broker Github repository.
+
+* **HTTP method**: Must be included in the `webhook_http_method_whitelist`, which by default only includes `POST`. It is highly recommended that only `POST` requests are allowed to ensure that webhooks cannot be used to retrieve sensitive information from hosts within the same network.
+
+* **Host**: If the `webhook_host_whitelist` contains any entries, the host must match one or more of the entries. By default, it is empty. For security purposes, if the host whitelist is empty, the response details will not be logged to the UI (though they can be seen in the application logs at debug level).
+
+  The host whitelist may contain hostnames (eg `"github.com"`), IPs (eg `"192.0.345.4"`), network ranges (eg `"10.0.0.0/8"`) or regular expressions (eg `/.*\.foo\.com$/`). Note that IPs are not resolved, so if you specify an IP range, you need to use the IP in the webhook URL. If you wish to allow webhooks to any host (not recommended!), you can set `webhook_host_whitelist` to `[/.*/]`. Beware of any sensitive endpoints that may be exposed within the same network.
+
+  The recommended set of values to start with are:
+
+    * your CI server's hostname (for triggering builds)
+    * your company chat (eg. Slack, for publishing notifications)
+    * your code repository (eg. Github, for sending commit statuses)
+
+  Alternatively, you could use a regular expression to limit requests to your company's domain. eg `/.*\.foo\.com$/` (don't forget the end of string anchor). You can test Ruby regular expressions at [rubular.com](http://rubular.com).
 
 # Badges
 Behind the scenes, the Pact Broker uses [img.shields.io](https://img.shields.io) to dynamically create the text on the badges. If the shields.io server cannot be made available to your Pact Broker installation, set `config.shields_io_base_url` to nil, and you will get badges with the hardcoded title "pact" instead of "foo/bar pact".

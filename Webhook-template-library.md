@@ -1,6 +1,62 @@
 Please feel free add any that you think might be useful to others.
 
-# Bamboo
+# Github commit status
+
+```json
+{
+  "events": [
+    {
+      "name": "contract_content_changed"
+    },
+    {
+      "name": "provider_verification_published"
+    }
+  ],
+  "request": {
+    "method": "POST",
+    "url": "https://api.github.com/repos/<organization>/<project>/statuses/${pactbroker.consumerVersionNumber}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "state": "${pactbroker.githubVerificationStatus}",
+      "description": "Pact Verification Tests",
+      "context": "${pactbroker.providerName} ${pactbroker.providerVersionTags}",
+      "target_url": "${pactbroker.verificationResultUrl}"
+    },
+    "username": "USERNAME",
+    "password": "PASSWORD"
+  }
+}
+```
+
+# Travis - trigger build
+
+```json
+{
+  "events": [{
+    "name": "contract_content_changed"
+  }],
+  "request": {
+    "method": "POST",
+    "url": "https://api.travis-ci.org/repo/pact-foundation%2Fanimal-service/requests",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Travis-API-Version": "3",
+      "Authorization": "token TOKEN"
+    },
+    "body": {
+      "request": {
+        "message": "Triggered by changed pact for ${pactbroker.consumerName} version ${pactbroker.consumerVersionNumber}",
+        "branch":"master"
+      }
+    }
+  }
+}
+```
+
+# Bamboo - trigger build
 
 ```json
 {
@@ -16,7 +72,7 @@ Please feel free add any that you think might be useful to others.
 }
 ```
 
-# Slack
+# Slack - post notification
 
 ```
 {
@@ -26,14 +82,14 @@ Please feel free add any that you think might be useful to others.
     "body": {
       "channel": "#<your-channel-here>", 
       "username": "webhookbot", 
-      "text": "New version of pact created for <Consumer>/<Provider>: ${pactbroker.pactUrl}", 
+      "text": "New version of pact created for ${pactbroker.consumerName}/${pactbroker.providerName}: ${pactbroker.pactUrl}", 
       "icon_emoji": ":ghost:"
     }
   }
 }
 ```
 
-# Visual Studio Team Services
+# Visual Studio Team Services - trigger build
 ```
 {
   "request": {

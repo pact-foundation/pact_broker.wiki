@@ -1,6 +1,6 @@
 Please feel free add any that you think might be useful to others.
 
-# Github commit status
+# Github - publish commit status
 
 ```json
 {
@@ -26,6 +26,23 @@ Please feel free add any that you think might be useful to others.
     },
     "username": "USERNAME",
     "password": "PASSWORD"
+  }
+}
+```
+
+# Slack - post notification
+
+```
+{
+  "request": {
+    "method": "POST",
+    "url": "https://hooks.slack.com/services/<webhook id>",
+    "body": {
+      "channel": "#<your-channel-here>", 
+      "username": "webhookbot", 
+      "text": "New version of pact created for ${pactbroker.consumerName}/${pactbroker.providerName}: ${pactbroker.pactUrl}", 
+      "icon_emoji": ":ghost:"
+    }
   }
 }
 ```
@@ -69,23 +86,6 @@ For more information on triggering Travis builds, see https://docs.travis-ci.com
     "password": "password",
     "headers": {
       "Accept": "application/json"
-    }
-  }
-}
-```
-
-# Slack - post notification
-
-```
-{
-  "request": {
-    "method": "POST",
-    "url": "https://hooks.slack.com/services/<webhook id>",
-    "body": {
-      "channel": "#<your-channel-here>", 
-      "username": "webhookbot", 
-      "text": "New version of pact created for ${pactbroker.consumerName}/${pactbroker.providerName}: ${pactbroker.pactUrl}", 
-      "icon_emoji": ":ghost:"
     }
   }
 }

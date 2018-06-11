@@ -56,6 +56,8 @@ Please feel free add any that you think might be useful to others.
 }
 ```
 
+For more information on triggering Travis builds, see https://docs.travis-ci.com/user/triggering-builds
+
 # Bamboo - trigger build
 
 ```json

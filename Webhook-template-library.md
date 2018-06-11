@@ -39,7 +39,7 @@ Please feel free add any that you think might be useful to others.
   }],
   "request": {
     "method": "POST",
-    "url": "https://api.travis-ci.org/repo/pact-foundation%2Fanimal-service/requests",
+    "url": "https://api.travis-ci.org/repo/<organization>%2F<project>/requests",
     "headers": {
       "Content-Type": "application/json",
       "Accept": "application/json",

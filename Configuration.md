@@ -1,6 +1,8 @@
+The Pact Broker configuration settings are applied in the `config.ru` file. See the Pact Broker [example][example] application if you are unfamiliar with Ruby applications.
+
 # Default configuration values
 
-Change them to your desired values in the `config.ru` file. See the Pact Broker [example][example] if you are unfamiliar with the purpose of a `config.ru` file.
+Change them to your desired values in the `config.ru` file. 
 
 ```ruby
 app = PactBroker::App.new do | config |

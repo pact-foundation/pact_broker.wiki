@@ -32,8 +32,10 @@ end
 ```ruby
   # You should set these to appropriate values for your organization
   config.webhook_host_whitelist = [/.*\.foo\.com$/, "github.com", "foo.slack.com"]
+
   # For security reasons, it is not recommended to alter this list (see below)
   config.webhook_http_method_whitelist = ['POST']
+
   # For security reasons, it is not recommended to alter this list (see below)
   config.webhook_scheme_whitelist = ['https']
 ```

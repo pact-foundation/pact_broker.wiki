@@ -30,7 +30,12 @@ end
 # Webhook whitelists
 
 ```ruby
+  # You should set these to appropriate values for your organization
   config.webhook_host_whitelist = [/.*\.foo\.com$/, "github.com", "foo.slack.com"]
+  # For security reasons, it is not recommended to alter this list (see below)
+  config.webhook_http_method_whitelist = ['POST']
+  # For security reasons, it is not recommended to alter this list (see below)
+  config.webhook_scheme_whitelist = ['https']
 ```
 
 To ensure that webhooks cannot be used maliciously to expose either data about your contracts or your internal network, the following validation rules are applied to webhooks via the Pact Broker configuration settings.

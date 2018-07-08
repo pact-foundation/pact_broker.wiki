@@ -2,7 +2,7 @@ The Pact Broker is a service that supports contract testing by enabling the exch
 
 ## How a Continuous Integration machine interacts with a Pact Broker
 
-* The consumer CI build generates the pacts during test execution, and then publishes the generated pacts.
+* The consumer CI build generates the pacts during execution of its isolated tests, and then publishes the generated pacts.
 * The provider CI retrieves the pacts, performs the verification locally, and then publishes the verification results back to the broker. 
 * Consumer and provider CI deployment builds check with the broker before deploying to ensure the application version they are about deploy will be compatible with the versions of the other applications that are already in that environment.
 

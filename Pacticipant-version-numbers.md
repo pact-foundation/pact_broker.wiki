@@ -26,6 +26,8 @@ Bad examples:
 
 If you _do_ use a build number in your version number (eg. `major.minor.<buildnumber>`) then you can ensure your version number corresponds to a known commit by creating a git tag with the version number for every build. This is good practise anyway, and it means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
 
+One of the advantages of using the git sha is that you can report the pact verification status back to your repository as a [commit status](https://github.com/pact-foundation/pact_broker/wiki/Webhook-template-library#github---publish-commit-status).
+
 ## Sorting
 
 _Note that there is an outstanding [bug](https://github.com/pact-foundation/pact_broker/issues/175) in relation to version number parsing, so please configure your broker to [order versions by date][order-versions-by-date]._

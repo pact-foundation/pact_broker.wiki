@@ -5,23 +5,26 @@ If I could go back and change the name of this version number parameter, I would
 A pacticipant version number:
 
 * is expected to change (almost) every time a pact is published
-* should identify the commit of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
-* should exist only on one branch of your code (so that you don't end up tagging the same version as being on multiple branches)
+* should uniquely identify or be able to be mapped back to the commit of the code base that published a pact or verification (so that you can use tags to identify and checkout the the `prod` version of your provider if you wish to [test the "matrix"][testing-the-matrix].)
+* should exist only on one branch of your code (so that you don't end up tagging the same pacticipant version as being on multiple git branches)
 * should be known at release time (so you can pass it in to `can-i-deploy` to ensure that you are safe to release)
 
 Good examples:
 
-* cefbfb4d4e1a53b8044cf399fee21033e603e5fc
-* a86579910
-* 1.2.456+405b31ec6
+* `cefbfb4d4e1a53b8044cf399fee21033e603e5fc`
+* `a86579910`
+* `1.2.456+405b31ec6`
+
+Acceptable examples:
+* `2.0.<buildnumber>` (see note below)
 
 Bad examples:
 
-* 2.0.0 (despite the fact that this is used all over the docs)
-* 1
-* A version that includes a build number from your CI system (see note below).
- 
-If you _do_ use a build number in your version number (eg. `major.minor.build`) then you can ensure your version number corresponds to a known commit by creating a git tag for every build. This means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
+* `2.0.0` where all of the parts are incremented manually (despite the fact that this example is used all over the docs)
+* `1`
+* A version is JUST the build number from your CI system (because when you move CI, your numbers will start over again)
+
+If you _do_ use a build number in your version number (eg. `major.minor.<buildnumber>`) then you can ensure your version number corresponds to a known commit by creating a git tag with the version number for every build. This is good practise anyway, and it means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
 
 ## Sorting
 

@@ -24,7 +24,7 @@ Bad examples:
 * `1` (see above)
 * A version is JUST the build number from your CI system (because when you move CI, your numbers will start over again, see above)
 
-If you _do_ use a build number in your version number (eg. `major.minor.<buildnumber>`) then you can ensure your version number corresponds to a known commit by creating a git tag with the version number for every build. This is good practise anyway, and it means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
+If you _do_ use a build number in your version number (eg. `major.minor.<buildnumber>`) then you can ensure your version number corresponds to a known commit by creating a git tag with the version number for every build. This is good practice anyway, and it means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
 
 One of the advantages of using the git sha is that you can report the pact verification status back to your repository as a [commit status](https://github.com/pact-foundation/pact_broker/wiki/Webhook-template-library#github---publish-commit-status).
 

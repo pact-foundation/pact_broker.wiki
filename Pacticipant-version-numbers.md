@@ -1,6 +1,6 @@
 When publishing a pact or a verification, the resource is associated with a particular version of the pacticipant (application), which is identified by a version number. Just to make it very clear - the version number that is specified in the URL of a pact or a verification is the _application version number_, not the pact version. Pact versioning is done for you behind the scenes by the Broker, and is based on the content of the pact. On a side note, do not worry about creating too much data by publishing a pact with every build - this is the expected behaviour, and a new database row for the actual pact content is only created when the pact content changes (so avoid random data in your pacts). 
 
-If I could go back and change the name of this version number parameter, I would call it the "application codebase ref" or "application commit" rather than "application version number", as to get the most out of the Pact Broker, it should either _be_ the git sha (or equivalent for your repository), _be_ a git tag name, or it should _include_ the git sha or tag name as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`. 
+If I could go back and change the name of this version number parameter, I would call it the "application codebase ref" or "application commit" rather than "application version number", as to get the most out of the Pact Broker, it should either _be_ the git sha (or equivalent for your repository), _be_ a git tag name, or it should _include_ the git sha or tag name as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`. You can use semantic version numbers, but you need to make sure that you strictly follow the requirements below to ensure you have reliable data for the `can-i-deploy` tool, and the git sha is the easiest and safest way to meet those requirements.
 
 A pacticipant version number:
 
@@ -20,9 +20,9 @@ Acceptable examples:
 
 Bad examples:
 
-* `2.0.0` where all of the parts are incremented manually (despite the fact that this example is used all over the docs)
-* `1`
-* A version is JUST the build number from your CI system (because when you move CI, your numbers will start over again)
+* `2.0.0` where all of the parts are incremented manually (because pacts from different branches and commits of your application will overwrite each other)
+* `1` (see above)
+* A version is JUST the build number from your CI system (because when you move CI, your numbers will start over again, see above)
 
 If you _do_ use a build number in your version number (eg. `major.minor.<buildnumber>`) then you can ensure your version number corresponds to a known commit by creating a git tag with the version number for every build. This is good practise anyway, and it means you have a way to check out that particular version of the provider if you want to [test the "matrix"][testing-the-matrix].
 

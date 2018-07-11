@@ -9,13 +9,13 @@ This will get you to the stage where your consumer and provider have a pact that
 
 * [ ] Set up an instance of the [Pact Broker](https://github.com/pact-foundation/pact_broker#for-reals)
 
-### Consumer
+### Consumer team
 
 * [ ] Write tests for the consumer that use the Pact mock provider (these generate the pact)
 * [ ] Add a task that only runs on the CI to publish the pacts to the Pact Broker (the Pact implementation for you language will provide this)
 * [ ] Configure the pacts to be published with a tag that is the name of the git/svn branch (eg. `master`, `feat-foo`)
 
-### Provider
+### Provider team
 
 * [ ] Add a pact verification test to the provider build
 * [ ] Configure the verification test to verify the pacts with the tag `master` (or whatever the "main line" of development is called)
@@ -26,12 +26,12 @@ This will get you to the stage where your consumer and provider have a pact that
 
 This set up will ensure that you can only deploy compatible versions of your consumer and provider to a given environment.
 
-## Consumer
+## Consumer team
 
 * [ ] Ensure the Pact Broker knows which application versions are in each environment by adding a step to the deployment process to tag the relevant consumer version with the name of the environment (eg. `test`, `prod`)
 * [ ] Check that you are safe to deploy to a given environment by adding a call to [`can-i-deploy`][can-i-deploy] before deploying.
 
-## Provider
+## Provider team
 
 * [ ] To ensure backwards compatibility between the production consumer and the latest provider, add the name of the tag for the production environment (eg. `prod`) to the list of tags that the provider verifies.
 * [ ] Add a step to the deployment process to tag the relevant provider version with the name of the environment (eg. `test`, `prod`)

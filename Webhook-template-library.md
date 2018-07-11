@@ -2,8 +2,13 @@ Please feel free add any that you think might be useful to others.
 
 # Github - publish commit status
 
+Report the pact verification status back to the consumer project in Github.
+
 ```json
 {
+  "consumer": {
+    "name": "<consumer name>"
+  },
   "events": [
     {
       "name": "contract_content_changed"

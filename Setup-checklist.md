@@ -1,4 +1,4 @@
-This is a high level check list of things that need to be done when setting up an integration to be tested with Pact using the Pact Broker. You will need to consult the documentation for your language to find out how to implement each step. See [The steps to reaching Pact Nirvana](https://docs.google.com/document/d/e/2PACX-1vRf1kSDccImNipOOm1G-bjcSs-ifbZjf1v54K-dIcq8BLKeFPAAm_bf_p71UKqkRMIx30QWWL-kN8TI/pub) for an in depth explanation of the purpose of each step.
+This is a high level check list of things that need to be done when setting up an integration to be tested with Pact using the Pact Broker. As there are many Pact implementations in different languages, you will need to consult the documentation for your language to find out how to implement each step. See [The steps to reaching Pact Nirvana](https://docs.google.com/document/d/e/2PACX-1vRf1kSDccImNipOOm1G-bjcSs-ifbZjf1v54K-dIcq8BLKeFPAAm_bf_p71UKqkRMIx30QWWL-kN8TI/pub) for an in depth explanation of the purpose of each step.
 
 ## Basic
 

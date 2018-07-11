@@ -7,6 +7,7 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [[Overview]]
 * [[Pacticipant version numbers]] (this is a deceptively important topic!)
 * [Publishing and retrieving pacts](Publishing-and-retrieving-pacts)
+* [[Setup checklist]]
 
 #### Best practice guides
 

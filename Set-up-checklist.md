@@ -7,7 +7,7 @@ This will get you to the stage where your consumer and provider have a pact that
 ### Consumer
 
 * [ ] Write tests for the consumer that use the Pact mock provider (these generate the pact)
-* [ ] Add a task that only runs on the CI to publish the pacts to the Pact Broker (the pact implementation for you language will provide this)
+* [ ] Add a task that only runs on the CI to publish the pacts to the Pact Broker (the Pact implementation for you language will provide this)
 * [ ] Configure the pacts to be published with a tag that is the name of the git/svn branch (eg. `master`, `feat-foo`)
 
 ### Provider

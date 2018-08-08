@@ -35,4 +35,7 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 * [Administration](Administration)
 * [[Deleting resources]]
 
+### Random useful things
+* [[Creating a network graph of all Pacticipants in a Broker]]
+
 [stackoverflow]: http://stackoverflow.com/questions/tagged/pact-broker

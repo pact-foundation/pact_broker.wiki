@@ -9,6 +9,6 @@ The full list of resource documentation pages can be found [here](https://github
 * [Publishing pacts](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/publish-pact.markdown)
 * [Publishing verification results](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/publish-verification-results.markdown)
 * [Webhooks](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown)
-* [Pacticipants](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/pacticipants.markdown)
+* [Pacticipants](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/index/pacticipants.markdown)
 * [Pact diff](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/diff-previous-distinct.markdown)
 

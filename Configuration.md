@@ -29,6 +29,10 @@ app = PactBroker::App.new do | config |
 end
 ```
 
+# Webhook SSL certificates
+
+If your broker needs to execute a webhook against a server that has a self signed certificate, you will need to add the certificate to the broker's certificate store. Currently, the way to do this is to use the script [script/insert-self-signed-certificate-from-url.rb](https://github.com/pact-foundation/pact_broker/blob/master/script/insert-self-signed-certificate-from-url.rb). The easiest way to run this is to copy it to the machine where the broker is deployed, and modify the database credentials to match those of your broker.
+
 # Webhook whitelists
 
 ```ruby

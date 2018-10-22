@@ -20,7 +20,7 @@ A pacticipant has many pacticipant versions (ie. application versions). A versio
 
 ## Verifications
 
-When a pact is published, we know the `provider`, the `consumer` and the `consumer version`. We don't know the `provider version` until the pact is verified, and the verification results are published. A verification is published using the consumer name, the provider name, and the SHA of the pact _content_. Behind the  This means that if a new pact is published with exactly the same content as a previously verified one, it will automatically inherit the verification results of the existing content.
+When a pact is published, we know the `provider`, the `consumer` and the `consumer version`. We don't know the `provider version` until the pact is verified, and the verification results are published. A verification is published using the consumer name, the provider name, and the SHA of the pact _content_. This means that if a new pact is published with exactly the same content as a previously verified one, it will automatically inherit the verification results of the existing content.
 
 ## Tags
 

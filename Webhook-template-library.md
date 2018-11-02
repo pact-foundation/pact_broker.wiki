@@ -117,3 +117,26 @@ For more information on triggering Travis builds, see https://docs.travis-ci.com
   }
 }
 ```
+
+# CircleCI - trigger workflow build
+N.B - currently need to use a personal API token (ideally for a machine user)
+```
+{
+  "events": [
+    {
+      "name": "contract_content_changed"
+    }
+  ],
+  "request": {
+    "method": "POST",
+    "url": "https://circleci.com/api/v1.1/project/<VCS>/<ORG>/<REPO>/build?circle-token=****",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "branch": "<BRANCH>"
+    }
+  }
+}
+
+```

@@ -23,7 +23,7 @@ Please read about [Pacticipant version numbers][pvn] to ensure you are using the
 
 ### Latest pact for a provider and consumer
 
-Note that the "latest" pact is determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp. 
+If you are using an older broker, note that the "latest" pact may be determined by inspecting the consumer version number of the pact according to semantic versioning rules, not by the timestamp. 
 
 The following URL will return the latest pact between a specified consumer and provider. Keep reading however, as it is not necessarily the URL you should use for retrieving the pact to verify.
 

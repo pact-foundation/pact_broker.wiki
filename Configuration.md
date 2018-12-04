@@ -106,7 +106,7 @@ I18n.config.load_path << "./path/to/your/custom/messages/file.yml"
 
 # Ordering versions by date
 
-By default, pacticipant versions (and hence their related pacts) are sorted according to semantic version rules. If you would like to use a non semantic version label (eg. git sha), you will need to configure the versions to be sorted by date instead. To do this, set `config.order_versions_by_date = true` in the app configuration block, and restart the app. After you have restarted, you will need to publish a new pact to trigger a resort, as the ordering is done on insertion.
+By default, pacticipant versions (and hence their related pacts) are sorted by date published. If you would like to use semantic versioning, you will need to set `config.order_versions_by_date = false`. After you have restarted, you will need to publish a new pact to trigger a resort, as the ordering is done on insertion.
 
 # Checking for potential duplicate pacticipant names
 

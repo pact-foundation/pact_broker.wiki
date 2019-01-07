@@ -7,7 +7,7 @@ The full list of resource documentation pages can be found [here](https://github
 *Key resources:*
 
 * [Publishing pacts](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/index/publish-pact.markdown)
-* [Publishing verification results](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/publish-verification-results.markdown)
+* [Publishing verification results](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/pact/publish-verification-results.markdown)
 * [Webhooks](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown)
 * [Pacticipants](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/index/pacticipants.markdown)
 * [Pact diff](https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/pact/diff.markdown)

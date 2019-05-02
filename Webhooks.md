@@ -20,7 +20,7 @@ If your consumer and provider builds are both within the same private network, y
 * `Consumer deploy job` - deploys consumer
 
 ### Provider CI
-* `Provider test job` - runs the unit tests and the pact tests, and publishes the verification results back to the broker.
+* `Pact verification job` - runs pact verification tests, and publishes the verification results back to the broker. If your provider tests run quickly, you may choose to reuse your "normal" provider CI job, or you may choose to create a separate CI job that just executes the pact verifications. To speed things up even more, you can configure a custom pact verification task for your webhook, so that only the pact that has changed is verified. To do this, you can use webhook [template parameters][dynamic-variable-substitution] to pass the URL of the changed pact through to the CI, which can then pass it in to the custom verification task. See the pact verification configuration documentation for your language.
 
 ### Pact Broker
 * `contract_content_changed` webhook - triggers `Provider test job`. Note that this webhook will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").
@@ -35,3 +35,4 @@ If your consumer and provider builds are both within the same private network, y
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
 [gitter]: https://gitter.im/pact-foundation/pact_broker
 [webhook-api-docs]: https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown
+[dynamic-variable-substitution]: https://github.com/pact-foundation/pact_broker/blob/master/lib/pact_broker/doc/views/webhooks.markdown#dynamic-variable-substitution

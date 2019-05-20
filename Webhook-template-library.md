@@ -144,6 +144,9 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 # Bitbucket-pipeline trigger build of a branch
 ```
 {
+  "events": [{
+    "name": "contract_content_changed"
+  }],
   "request": {
     "method": "POST",
     "url": "https://api.bitbucket.org/2.0/repositories/{workspace}/{repo_slug}/pipelines/",

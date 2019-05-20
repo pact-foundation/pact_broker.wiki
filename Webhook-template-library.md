@@ -11,7 +11,7 @@ Report the pact verification status back to the consumer project in Github.
   },
   "events": [
     {
-      "name": "contract_content_changed"
+      "name": "contract_published"
     },
     {
       "name": "provider_verification_published"

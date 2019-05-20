@@ -140,3 +140,28 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 }
 
 ```
+
+#Bitbucket-pipeline trigger build of a branch
+```
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.bitbucket.org/2.0/repositories/{workspace}/{repo_slug}/pipelines/",
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "username": "username",
+    "password": "password",
+    "body": {
+        "target": {
+            "ref_type": "branch",
+            "type": "pipeline_ref_target",
+            "ref_name": "your_branchn_name"
+          }
+    }
+  }
+}
+```
+Ref:
+* [Bitbucket API page](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/pipelines/)
+* [Bitbucket App Password](https://confluence.atlassian.com/bitbucket/app-passwords-828781300.html)

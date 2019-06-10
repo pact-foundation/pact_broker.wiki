@@ -23,7 +23,7 @@ Your Pact provider library will allow you to set the "provider version tags" tha
 
 ### When deploying to an environment
 
-When you deploy an application that uses Pact to a given environment (eg `test`, `prod`) then you should tag the relevant pacticipant version with the name of the stage using the [create version tag][[pact-broker-client]] command from the [Pact Broker client][pact-broker-client-tag]. This allows you to use the [can-i-deploy][can-i-deploy] tool to ensure that other applications that are deployed to the same environment can check to make sure they're compatible with the version you just deployed.
+When you deploy an application that uses Pact to a given environment (eg `test`, `prod`) then you should tag the relevant pacticipant version with the name of the stage using the [create version tag][pact-broker-client] command from the [Pact Broker client][pact-broker-client-tag]. This allows you to use the [can-i-deploy][can-i-deploy] tool to ensure that other applications that are deployed to the same environment can check to make sure they're compatible with the version you just deployed.
 
 ## Retrieving pacts
 

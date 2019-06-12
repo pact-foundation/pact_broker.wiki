@@ -59,4 +59,4 @@ If you release from master, then the production version of the consumer applicat
 [feature]: https://github.com/pact-foundation/pact_broker/wiki/How-to-add-new-interactions-without-breaking-everything
 [pact-broker-client]: https://github.com/pact-foundation/pact_broker-client
 [pact-broker-client-tag]: https://github.com/pact-foundation/pact_broker-client#create-version-tag
-[can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
+[can-i-deploy]: https://github.com/pact-foundation/pact_broker/wiki/can-i-deploy

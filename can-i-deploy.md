@@ -21,9 +21,13 @@ Let's see what this looks like in practice.
 
 In the deployment script for each application that uses Pact, we need to add a step that checks the Pact Matrix to make sure we're safe to deploy. It's recommended to do this for each environment, not just production. The tool that we use to check the matrix is called [can-i-deploy][can-i-deploy]. It is part of the Pact Broker client command line interface, and is available via Docker, or an executable that you can install via a script.
 
-Here is how we would check to see if we were safe to deploy Foo version 23 to production, given that we know version 56 of Bar is in production. (The Pact Broker url and credentials have been skipped for clarity.)
+Here is how we would check to see if we were safe to deploy Foo version 23 to production, given that we know version 56 of Bar is in production. (The Pact Broker url and credentials have been skipped for clarity.) Note that "pacticipant" is not a typo - it's the Pact term for "an application that participates in a pact". 
 
-`$ can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --version 56`
+`$ can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --version 56` (exit code 0 means yes!)
+
+This works, but there's one problem - how do we get the production version of Bar in that line? 
+
+This is where "tagging" comes in. Tags are metadata that get stored with the pacticipant 
 
 [can-i-deploy]: http://fillmein
 

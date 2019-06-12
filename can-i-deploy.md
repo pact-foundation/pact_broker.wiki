@@ -27,13 +27,15 @@ Here is how we would check to see if we were safe to deploy Foo version 23 to pr
 
 This works, but there's one problem - how do we get the production version of Bar in that line? 
 
-This is where "tags" come in. Tags are metadata (just simple string values) that are stored with the pacticipant version object in the database. When an application version is deployed to an environment, the relevant pacticipant version is "tagged" with the name of that environment. Let's see what that looks like.
+This is where "tags" come in. Tags are metadata (just simple string values) that are stored with the pacticipant version object in the database. A version may have many tags, and the same tag can be applied to many versions. (You can think of the time ordered list of pacticipant versions that share the same tag as forming a "pseudo-branch" of versions.)
+
+When an application version is deployed to an environment, the relevant pacticipant version is "tagged" with the name of that environment. Let's see what that looks like.
 
 `$ pact-broker create-version-tag --pacticipant Bar --version 56 --tag prod`
 
-This line would be added to the end of the deployment script for any application that uses Pact. There's no need to untag the previous `prod` version, as we specify "the latest `prod` version", rather than just "the `prod` version" in our commands.
+This line would be added to the end of the deployment script for any application that uses Pact. There's no need to untag the previous `prod` version, as we specify "the latest `prod` version", rather than just "the `prod` version" in our commands. We're just using `prod` in our example, but it's recommended to do exactly the same thing with all your pre-prod environments too.
 
-Now let's go back to our Foo can-i-deploy check. Let's ask the broker if we can deploy version 24 of Foo with the latest version of Bar that has the tag `prod`.
+Now let's go back to our Foo can-i-deploy check. Let's ask the broker if we can deploy version 24 of Foo with the latest `prod` version of Bar (that is, the latest version of Bar that has the tag `prod`.)
 
 `$ pact-broker can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --latest prod` (exit code 0 means yes!)
 
@@ -43,7 +45,14 @@ Now, what happens when Foo gets another provider, Baz. Do we need to add `--pact
 
 `$ pact-broker can-i-deploy --pacticipant Foo --version 24 --to prod`
 
+### Summary
 
+To stay safe while avoiding "big bag" deployments, add the following line before deploying:
+
+`$ pact-broker can-i-deploy --pacticipant PACTICIPANT --version VERSION --to STAGE`
+
+and add the following line after deploying:
+
+`$ pact-broker create-version-tag --pacticipant PACTICIPANT --version VERSION --tag STAGE`
 
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
-

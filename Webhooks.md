@@ -2,7 +2,7 @@ Webhooks allow you to trigger an HTTP request when a pact is changed, or a verif
 
 Webhooks can be used in conjunction with the [can-i-deploy][can-i-deploy] tool (a CLI that allows you to easily check the verification status of your pacts), to allow you to fully automate the CI/CD process for all the applications that use the Pact Broker, ensuring both sides of the contract are fulfilled before deploying.
 
-## The 'pact content changed' event
+## The 'contract content changed' event
 
 The broker uses the following logic to determine if a pact has changed:
 

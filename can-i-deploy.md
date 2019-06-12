@@ -23,11 +23,24 @@ In the deployment script for each application that uses Pact, we need to add a s
 
 Here is how we would check to see if we were safe to deploy Foo version 23 to production, given that we know version 56 of Bar is in production. (The Pact Broker url and credentials have been skipped for clarity.) Note that "pacticipant" is not a typo - it's the Pact term for "an application that participates in a pact". 
 
-`$ can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --version 56` (exit code 0 means yes!)
+`$ pact-broker can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --version 56` (exit code 0 means yes!)
 
 This works, but there's one problem - how do we get the production version of Bar in that line? 
 
-This is where "tagging" comes in. Tags are metadata that get stored with the pacticipant 
+This is where "tags" come in. Tags are metadata (just simple string values) that are stored with the pacticipant version object in the database. When an application version is deployed to an environment, the relevant pacticipant version is "tagged" with the name of that environment. Let's see what that looks like.
+
+`$ pact-broker create-version-tag --pacticipant Bar --version 56 --tag prod`
+
+This line would be added to the end of the deployment script for any application that uses Pact. There's no need to untag the previous `prod` version, as we specify "the latest `prod` version", rather than just "the `prod` version" in our commands.
+
+Now let's go back to our Foo can-i-deploy check. Let's ask the broker if we can deploy version 24 of Foo with the latest version of Bar that has the tag `prod`.
+
+`$ pact-broker can-i-deploy --pacticipant Foo --version 24 --pacticipant Bar --latest prod` (exit code 0 means yes!)
+
+Great! The broker can work out which is the "latest `prod` version of Bar" because of the tags we gave it, and can then it can work out if version 24 of Foo is compatible with it.
+
+Now, what happens when Foo gets another provider, Baz. Do we need to add `--pacticipant Baz --latest prod` to the command?
+
 
 [can-i-deploy]: http://fillmein
 

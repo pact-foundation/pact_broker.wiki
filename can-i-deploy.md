@@ -41,7 +41,7 @@ Now let's go back to our Foo can-i-deploy check. Let's ask the broker if we can 
 
 Great! The broker can work out which is the "latest `prod` version of Bar" because of the tags we gave it, and it can then work out if version 24 of Foo is compatible with it.
 
-Now, what happens when Foo gets another provider, Baz. Do we need to add `--pacticipant Baz --latest prod` to the command? Well, actually, if all the providers are using tags, we don't need to specify the pacticipant names at all. The Pact Broker can work out all of the providers that version 24 of Foo has pacts with, so we just need to say "can i deploy version 24 of Foo to prod?" and it can work out the rest.
+Now, what happens when Foo gets another provider, Baz. Do we need to add `--pacticipant Baz --latest prod` to the command? Well, actually, if all the providers are using tags, we don't need to specify the pacticipant names at all. The Pact Broker already knows which providers version 24 of Foo has pacts with, so we just need to say "can i deploy version 24 of Foo to prod?" and it can work out the rest.
 
 `$ pact-broker can-i-deploy --pacticipant Foo --version 24 --to prod`
 

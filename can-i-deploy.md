@@ -45,5 +45,5 @@ Now, what happens when Foo gets another provider, Baz. Do we need to add `--pact
 
 
 
-[can-i-deploy]: http://fillmein
+[can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
 

@@ -13,14 +13,15 @@ This will get you to the stage where your consumer and provider have a pact that
 
 * [ ] Write tests for the consumer that use the Pact mock provider (these generate the pact)
 * [ ] Add a task that only runs on the CI to publish the pacts to the Pact Broker (the Pact implementation for you language will provide this)
-* [ ] Configure the pacts to be published with a tag that is the name of the git/svn branch (eg. `master`, `feat-foo`)
+* [ ] Configure the pacts to be published with a tag that is the dynamically determined name of the git/svn branch (eg. `master`, `feat-foo`)
 
 ### Provider team
 
 * [ ] Add a pact verification test to the provider build
 * [ ] Configure the verification test to verify the pacts with the tag `master` (or whatever the "main line" of development is called)
-* [ ] Configure the verification test to publish verification results only when run on the CI
-* [ ] Create a webhook that triggers the provider verification step of your CI pipeline when a pact changes
+* [ ] Configure the verification test to publish verification results only when run on the CI.
+* [ ] Create a separate CI job that just does the pact verification/results publishing steps. It should accept the URL of the changed pact as a parameter (see the [webhooks][webhooks] page for more information on this).
+* [ ] Create a webhook that triggers the pact verification job when a pact changes, and use the webhook template parameters to pass the URL of the changed pact into the CI job (see the [webhooks][webhooks] page for more information on this).
 
 ## Advanced
 
@@ -42,3 +43,4 @@ This set up will ensure that you can only deploy compatible versions of your con
 This step should not be necessary if you deploy both consumer and provider at similar and regular intervals, but you may get in to a situation where you're trying to deploy a new version of the consumer to production, but `can-i-deploy` fails because you have never verified the production version of the provider against the latest version of the consumer. To get around this you can either 1. deploy the latest version of the provider (recommended if possible) or 2. check out the production version of the provider codebase, and run the pact verification task against the pact for the consumer version you're trying to deploy.
 
 [can-i-deploy]: https://github.com/pact-foundation/pact_broker-client#can-i-deploy
+[webhooks]: https://github.com/pact-foundation/pact_broker/wiki/Webhooks

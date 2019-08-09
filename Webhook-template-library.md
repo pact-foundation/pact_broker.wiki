@@ -141,7 +141,7 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 
 ```
 
-# Bitbucket-pipeline trigger build for a branch
+# Bitbucket- pipeline trigger build for a branch
 ```
 {
   "events": [{
@@ -166,7 +166,7 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 }
 ```
 
-# Trigger Buildkite build
+# Buildkite - trigger build
 
 ```
 {

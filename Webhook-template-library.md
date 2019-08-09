@@ -166,6 +166,10 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 }
 ```
 
+Ref:
+* [Bitbucket API page](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/pipelines/)
+* [Bitbucket App Password](https://confluence.atlassian.com/bitbucket/app-passwords-828781300.html)
+
 # Buildkite - trigger build
 
 ```
@@ -192,5 +196,4 @@ N.B - currently need to use a personal API token (ideally for a machine user)
 ```
 
 Ref:
-* [Bitbucket API page](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/pipelines/)
-* [Bitbucket App Password](https://confluence.atlassian.com/bitbucket/app-passwords-828781300.html)
+* [Buildkite API](https://buildkite.com/docs/apis/rest-api/builds#create-a-build)

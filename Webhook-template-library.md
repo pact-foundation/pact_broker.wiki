@@ -197,3 +197,25 @@ Ref:
 
 Ref:
 * [Buildkite API](https://buildkite.com/docs/apis/rest-api/builds#create-a-build)
+
+# GitLab - trigger build
+
+```json
+{
+  "request": {
+    "method": "POST",
+    "url": "https://gitlab.com/api/v4/projects/:id/ref/:ref/trigger/pipeline?token=:token",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "events": [
+    {
+      "name": "contract_content_changed"
+    }
+  ]
+}
+```
+
+Ref:
+* [GitLab - Adding a new trigger](https://docs.gitlab.com/ee/ci/triggers/#adding-a-new-trigger)

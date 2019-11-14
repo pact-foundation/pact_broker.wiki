@@ -32,7 +32,7 @@ If your consumer and provider builds are both within the same private network, y
 
 ### Consumer CI
 * `Consumer test job` - runs unit tests, runs pact tests, publishes pact. Triggers `Consumer pact check job`
-* `Consumer pact check job` - this is the point where you decide if you can deploy the consumer straight away, or if you need to wait for the pact to be verified. It checks the status of the pacts using `can-i-deploy`. If `can-i-deploy` is successful, this job triggers `Consumer deploy`. If it is unsuccessful, it should fail the job to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance.
+* `Consumer pact check job` - this is the point where you decide if you can deploy the consumer straight away, or if you need to wait for the pact to be verified. It checks the status of the pacts using `can-i-deploy`. If `can-i-deploy` is successful, this job triggers `Consumer deploy`. If it is unsuccessful, it should fail the job to provide visibility of the status of your pacts in the build pipeline. Having this as a separate job rather than bundling it in with the test or deploy jobs means that the reason for a "failure" is obvious at a glance. If you have set up a webhook to trigger the provider verification on pact changes, then you can make can-i-deploy wait for a result before continuing using the `--retry-while-unknown` parameter.
 * `Consumer deploy job` - deploys consumer
 
 ### Provider CI

@@ -14,7 +14,7 @@ The broker uses the following logic to determine if a pact has changed:
 
 This is triggered every time a pact is published, regardless of whether it has changed or not.
 
-## The 'verification published' event.
+## The 'provider verification published' event.
 
 This is triggered every time a verification is published.
 

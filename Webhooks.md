@@ -18,6 +18,15 @@ This is triggered every time a pact is published, regardless of whether it has c
 
 This is triggered every time a verification is published.
 
+## The 'verification succeeded' event.
+
+This is triggered every time a verification is published with a successful status.
+
+## The 'verification failed' event.
+
+This is triggered every time a verification is published with a failed status.
+
+
 ## Example CI/CD and webhook configuration
 
 <img src="https://raw.githubusercontent.com/wiki/pact-foundation/pact_broker/images/webhook_end_to_end.png" width="600"/>

@@ -18,11 +18,11 @@ This is triggered every time a pact is published, regardless of whether it has c
 
 This is triggered every time a verification is published.
 
-## The 'verification succeeded' event.
+## The 'provider verification succeeded' event.
 
 This is triggered every time a verification is published with a successful status.
 
-## The 'verification failed' event.
+## The 'provider verification failed' event.
 
 This is triggered every time a verification is published with a failed status.
 

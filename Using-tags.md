@@ -37,7 +37,7 @@ Providers can (and should) be configured to retrieve pacts by tag name (usually 
 
 ### Before deploying to an environment
 
-The `can-i-deploy` tool queries the Pact Broker to determine if the version of the application you are about to deploy is compatible with the versions of the other applications that are already in that environment. For example `can-i-deploy --pacticipant Foo --version ad72df2 --to prod` will tell the Pact Broker to look up the latest version with the tag `prod` for each of Foo's integrations partners, and see if there is a successfully verified pact between that version and version ad72df2 of Foo.
+The `can-i-deploy` tool queries the Pact Broker to determine if the version of the application you are about to deploy is compatible with the versions of the other applications that are already in that environment, and it uses tags to determine this. For example `can-i-deploy --pacticipant Foo --version ad72df2 --to prod` will tell the Pact Broker to look up the latest version with the tag `prod` for each of Foo's integrations partners, and see if there is a successfully verified pact between that version and version ad72df2 of Foo.
 
 ## Retrieving pacts
 

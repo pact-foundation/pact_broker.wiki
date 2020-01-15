@@ -14,7 +14,7 @@ As an example, to tag `Foo` application version `b5236e772` as the production ve
 
 When you are using tags, you need to ensure that the version numbering scheme you use to identify a "version" cannot give you version that exists on more than one repository branch - don't hard code it. It should either _be_ the git sha (or equivalent for your repository), or it should include the git sha as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`.
 
-## When are tags applied?
+## When are tags created?
 ### When publishing pacts
 
 Your Pact consumer library will allow you to set the "consumer version tags" that will be set for the relevant consumer version when you publish your pacts. The recommended tag value to use is the name of your git branch, if applicable, or `dev`, if not.
@@ -23,11 +23,21 @@ Your Pact consumer library will allow you to set the "consumer version tags" tha
 
 Your Pact provider library will allow you to set the "provider version tags" that will be set for the relevant provider version when you publish your verification results. The recommended tag value to use is the name of your git branch, if applicable, or `dev`, if not.
 
-### When deploying to an environment
+### After deploying to an environment
 
 _Note: making use of this feature is recommended for experienced Pact users, however, if you are just starting with Pact, you can skip it for now._
 
 When you deploy an application that uses Pact to a given environment (eg `test`, `prod`) then you should tag the relevant pacticipant version with the name of the stage using the [create version tag][pact-broker-client-tag] command from the [Pact Broker client][pact-broker-client]. This allows you to use the [can-i-deploy][can-i-deploy] tool to ensure that other applications that are deployed to the same environment can check to make sure they're compatible with the version you just deployed.
+
+## When are tags used?
+
+### When retrieving pacts
+
+Providers can (and should) be configured to retrieve pacts by tag name (usually the "latest pact" for a given tag eg. the latest `master` and latest `prod` pacts).
+
+### Before deploying to an environment
+
+The `can-i-deploy` tool queries the Pact Broker to determine if the version of the application you are about to deploy is compatible with the versions of the other applications that are already in that environment. For example `can-i-deploy --pacticipant Foo --version ad72df2 --to prod` will tell the Pact Broker to look up the latest version with the tag `prod` for each of Foo's integrations partners, and see if there is a successfully verified pact between that version and version ad72df2 of Foo.
 
 ## Retrieving pacts
 

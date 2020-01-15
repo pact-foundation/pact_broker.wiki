@@ -1,16 +1,16 @@
 Tags are simple String values that that belong to "pacticipant" version (that is, application version) resources in the Pact Broker. They are typically used to provide metadata about a version, the most common use cases being to indicate the git branch of a version (eg. `master`) or a stage (eg `test`, `prod`).
 
-Pact Broker version tags can be used for multiple purposes.
+Pacticipant version tags can be used for multiple purposes.
  
 * Tags can be used to enable you to test consumer and provider `head` and `prod` versions against each other. This allows you to decouple the release cycles of your consumer and provider. Read more about this [here][backwards].
 
 * Tags can be used to enable you to add new interactions without breaking all the builds. Read more about this [here][feature].
 
-Note that the tag is actually placed on the `pacticipant version` resource, not the `pact` itself (conceptually, you are indicating that that particular version of the application is a "prod" version, or a "feature-xyz" version). The URL structures, however, then allow you to retrieve pacts by the tags on their associated versions.
+Note that the tag is actually placed on the `pacticipant version` resource, not the `pact` itself (conceptually, you are indicating that that particular version of the application is a "prod" version, or a "feature-x" version). The URL structures, however, then allow you to retrieve pacts by the tags on their associated versions.
 
-As an example, to tag `Foo` application version `b5236e772` as the production version, do a `PUT` to the resource `/pacticipants/Foo/versions/b5236e772/tags/prod`. All the pacts and verifications associated with `Foo` version `b5236e772` are now considered to be the production pacts/verifications. The latest production pact for provider `Bar` can be retrieved from `/pacts/provider/Bar/consumer/Foo/latest/prod`.
+As an example, to tag `Foo` application version `b5236e772` as the production version, do a `PUT` to the resource `/pacticipants/Foo/versions/b5236e772/tags/prod`. All the pacts and verifications associated with `Foo` version `b5236e772` are now considered to be the production pacts/verifications. The pact for provider `Bar` and the latest production version of consumer `Foo` can be retrieved from `/pacts/provider/Bar/consumer/Foo/latest/prod`.
 
-(You may have noticed that the URL for creating a tag starts with `/pacticipants`, not `/consumers` or `/providers`. That is because `consumer` and `provider` are roles that a pacticipant takes in a pact, not an identities in themselves. An application may be both a consumer and a provider.)
+(You may have noticed that the URL for a pacticipant version tag starts with `/pacticipants`, not `/consumers` or `/providers`. That is because `consumer` and `provider` are roles that a pacticipant takes in a pact, not an identities in themselves. An application may be both a consumer and a provider.)
 
 When you are using tags, you need to ensure that the version numbering scheme you use to identify a "version" cannot give you version that exists on more than one repository branch - don't hard code it. It should either _be_ the git sha (or equivalent for your repository), or it should include the git sha as metadata if you are using semantic versioning eg. `1.2.456+405b31ec6`.
 

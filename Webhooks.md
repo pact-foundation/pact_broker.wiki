@@ -45,9 +45,9 @@ If your consumer and provider builds are both within the same private network, y
 * `Consumer deploy job` - deploys consumer
 
 ### Provider CI
-* `Pact verification job` - runs pact verification tests, and publishes the verification results back to the broker. If your provider tests run quickly, you may choose to reuse your "normal" provider CI job, or you may choose to create a separate CI job that just executes the pact verifications. To speed things up even more, you can configure a custom pact verification task for your webhook, so that only the pact that has changed is verified. To do this, you can use webhook [template parameters][dynamic-variable-substitution] to pass the URL of the changed pact through to the CI, which can then pass it in to the custom verification task. See the pact verification configuration documentation for your language.
+* `Provider test job` - your normal provider pipeline. Runs unit tests, runs pact verification tests, publishes verification results. Typically, the pacts with `master`/`dev`/`test` and the `prod` tags would be verified during this job.
 
-* `Provider test job` - your normal provider pipeline. Runs unit tests, runs pact verification tests, publishes verification results. Typically, the pacts with `dev` and the `prod` tags would be verified during this job.
+* `Changed pact verification job` - triggered by the consumer webhook, this job verifies only the changed pact, and publishes the verification results back to the broker. This pact verification job configuration will be different to the one configured as part of the main provider pipeline, and should accept the URL of the changed pact as a configurable parameter. To do this, you must use webhook [template parameters][dynamic-variable-substitution] to pass the URL of the changed pact through to the CI, which can then pass it in to the verification task. See the pact verification configuration documentation for your language.
 
 ### Pact Broker
 * `contract_content_changed` webhook - triggers `Pact verification job`. Note that this webhook will only be triggered if the content of the pact has changed. If it hasn't changed, then the new publication of the pact will inherit the verification from the previous publication and be "pre-verified" (or "pre-failed").

@@ -71,7 +71,14 @@ Report the pact verification status back to the consumer project in Github.
     "body": {
       "request": {
         "message": "Triggered by changed pact for ${pactbroker.consumerName} version ${pactbroker.consumerVersionNumber}",
-        "branch":"master"
+        "branch":"master",
+        "config": {
+          "env": {
+            "global": [
+              "PACT_URL=${pactbroker.pactUrl}"
+            ]
+          }
+        }
       }
     }
   }

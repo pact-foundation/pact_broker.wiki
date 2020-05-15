@@ -11,7 +11,7 @@ http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/versio
 
 Or on Windows:
 ```
-# Ensure TLS1.2 is set, otherwise it will default to TLS1.0 and you won't be able to connect
+# Ensure TLS1.2 is set, otherwise it will default to TLS1.0 and you may be able to connect
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $res = Invoke-WebRequest -Uri "http://your-pact-broker/pacts/provider/A%20Provider/consumer/A%20Consumer/version/1.0.0+4jvh387gj3" -Method Put -InFile .\a_consumer-a_provider.json -ContentType "application/json"
 ```

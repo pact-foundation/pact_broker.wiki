@@ -1,1 +1,1 @@
-See https://docs.pact.io/pact_broker/configuration
+This document has moved to https://docs.pact.io/pact_broker/configuration

@@ -1,1 +1,1 @@
-See http://localhost:3000/pact_broker/tags
+These docs have moved to https://docs.pact.io/pact_broker/tags

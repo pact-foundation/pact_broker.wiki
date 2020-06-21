@@ -1,1 +1,1 @@
-This document has moved to http://localhost:3000/pact_broker/advanced_topics/webhooks/
+This document has moved to http://localhost:3000/pact_broker/advanced_topics/webhooks

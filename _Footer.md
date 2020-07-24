@@ -1,1 +1,1 @@
- 
+ [![<script>alert('hello')</script>/Bar/Bar Pact Status](http://localhost:9292/pacts/provider/Bar%2FBar/consumer/%3Cscript%3Ealert%28%27hello%27%29%3C%2Fscript%3E/latest/badge.svg)]()

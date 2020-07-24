@@ -11,7 +11,7 @@ Welcome to the Pact Broker wiki! If you can't find the answer to your question h
 
 #### Best practice guides
 
-* [The steps to reaching Pact Nirvana](https://docs.google.com/document/d/e/2PACX-1vRf1kSDccImNipOOm1G-bjcSs-ifbZjf1v54K-dIcq8BLKeFPAAm_bf_p71UKqkRMIx30QWWL-kN8TI/pub) (Draft doc)
+* [The steps to reaching Pact Nirvana](https://docs.pact.io/pact_nirvana)
 
 #### Advanced topics
 
